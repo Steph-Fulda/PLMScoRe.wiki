@@ -8,4 +8,12 @@ In REMLogic, from the `File` menu choose `Export` and `Events...`
 
 ![Exporting REMLogic events](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_1.jpg) 
 
-In the next window, select all the events you want to export.
+In the next window, select all the events you want to export:
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_2a.jpg)
+
+You choose the type of event from the `Event Palette` and any event/annotation by selecting and adding them. **When in doubt**, choose _All Events_:
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_2b.jpg)
+
+
