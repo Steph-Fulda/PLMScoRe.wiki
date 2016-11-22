@@ -231,7 +231,7 @@ After all that hard work, the program runs a preliminary check on the input para
     Everything seems to be ok  
     Do you want to save the specification file?(y/n or 1/0)  
 
-I recommend to do that, so you save some time the next time around. Even if you load and existing specification file, you will still have the option to change selected parameters, so it will be quicker in any case. If everything went ok, you will see some variation of the following on the screen:  
+I recommend to do that, so you save some time the next time around. Even if you load an existing specification file, you will still have the option to change selected parameters, so it will be quicker in any case. If everything went ok, you will see some variation of the following on the screen:  
    
     THANK YOU, that seems to be all.  
 
