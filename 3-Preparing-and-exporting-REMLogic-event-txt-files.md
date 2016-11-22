@@ -39,7 +39,7 @@ or if you exported only the 4 mandatory columns:
 
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_6b.jpg)
 
-This file will be the only input you need to use the PLM scoring program. Do not change anything. You are now ready to start PLMScoRe. 
+This file will be the only input you need to use the PLM scoring program. Do not change anything. You are now ready to [start PLMScoRe](https://github.com/Steph-Fulda/PLMScoRe/wiki/4---Getting-started-with-PLMScoRe). 
 
 
 
