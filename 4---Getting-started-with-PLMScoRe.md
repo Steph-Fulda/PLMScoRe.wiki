@@ -2,18 +2,18 @@
 
 ##Loading PLMScoRe
 
-The first thing to do is to make the *PLMScoRe* package available in R. I assume that you have installed R and possibly RStudio and also installed the PLMScoRe package as described in the prerequisites. 
-
-To do so you have to "source" the ___PLMScoRe.R___ file. Assuming you have downloaded and saved the *PLMScoRe.R* file to your computer and opened R or RStudio, just type
+The first thing to do is to make the *PLMScoRe* package available in R. I assume that you have installed R and possibly RStudio and also installed the PLMScoRe package as described in the [prerequisites](https://github.com/Steph-Fulda/PLMScoRe/wiki/1---Prerequisites-and-installation). You have opened R or RStudio and to load the package just type:
 ```{r, eval=FALSE}
-source(file.choose())
+library(PLMScoRe)
 ```
-and navigate to the PLMScoRe.R file. Select and open it.
-Next in R type
+press enter and you should see something like this:
+TODO
+
+You are all set to start. Next in R type:
 ```{r, eval=FALSE}
 startPLMScoRe()
 ```
-Better still, to have the output available after running the script, type
+Better still, to have the output available after running the function, type
 ```{r, eval=FALSE}
 plmresults<-startPLMScoRe()
 ```
@@ -29,7 +29,7 @@ For now type *n*. When using PLMScoRe for the first time, it will ask a lot of i
 <span style="color:blue">`How many data columns do you have?`</span>  
 <span style="color:red">`Put in number:`</span>
 
-Type the number of columns your txt file has (and hit *return*). That is the only information you __absolutely have to find out before starting__ (just open the txt file in any text editor, stroll down to the event table, and count the number of columns). As explained above, you need at least 4 columns denoting start times, duration of events, name of the events, and channel information. Theoretically, you could also export a file with one or two additional columns, denoting sleep stage and position. 
+Type the number of columns your txt file has (and hit *return*). That is the only information you __absolutely have to find out before starting__ (just open the txt file in any text editor, scroll down to the event table, and count the number of columns). As explained above, you need at least 4 columns denoting start times, duration of events, name of the events, and channel information. Theoretically, you could also export a file with one or two additional columns, denoting sleep stage and position. 
 
 Next, the column names found in your txt file will be displayed on the screen and you will be asked to provide information on which column denotes which information. (I know, it seems pretty obvious from the column names, but there might be versions in other languages than English or there might be differences from one country to another, so just to be sure...).  
 This is an example what you may see on your console:
@@ -58,10 +58,10 @@ Enter the respective numbers here and for the next questions:
 
 This last question asks if you have (like I do) exported also a fifth column with the sleep stage information for each event. If you have, enter the number, if not, just press enter.
 
-<span style="color:blue">`This is an example of the time format in this file:`</span>
-<span style="color:blue">`[1] "2013-04-11T20:00:01.000000"`</span>
-<span style="color:red">`Does this format correspond to the standard format YYYY-MM-DDTHH:MM:SS.ssss ?`</span>
-<span style="color:red">`(y/n):`</span>
+`This is an example of the time format in this file:`  
+`[1] "2013-04-11T20:00:01.000000"`  
+`Does this format correspond to the standard format YYYY-MM-DDTHH:MM:SS.ssss ?`  
+`(y/n or 1/0):`
 
 Obviously, knowing the specific time format is crucial. Without that, the program will not run. Comparing a few versions from different labs it seems that this specific time format is used universally. Let's hope that is indeed so. If you confirm this (with y), the program will actually make a quick test to see if that works with the available data. If it doesn't, it will ask you to put in your correct time format. In that case, please consult the R manual for help on how specify the time format [here](http://stat.ethz.ch/R-manual/R-devel/library/base/html/as.Date.html).
 
