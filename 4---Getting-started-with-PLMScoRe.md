@@ -40,7 +40,7 @@ This is an example what you may see on your console:
     4 - Event
     5 - Duration[s]
     6 - Location
-    These are you column names.
+    These are your column names.
     
 <span style="color:blue">`What is the column with the start times?`</span>  
 <span style="color:red">`Put in number:`</span>
@@ -125,8 +125,8 @@ If you confirm this, you will be presented with the following choice:
     Put in number:  
 
 All annotations [1] are those events that are in the header of the event file, these are all events that have been defined for the exported category and may or may not be present in this specific recording. In contrast, scored annotations [2] are all event that have been found to be present in this specific recording. Depending on your local practice, [1] may be a very long list while [2] is generally shorter. If you just want to use the program for the present night, it is easier to use [2], if you want to set up a specification for future use with other recordings choosing [1] makes sure that you can include all possible events. If you have selected [2], after you selected events, you will be asked whether you want to choose additional events from [1].
->If you selected a wrong input or forgot to select and event, do not worry. At the end, before the program runs, 
->you will have the chance to change or modify your input a last time. 
+>If you selected a wrong input or forgot to select an event, do not worry. At the end, before the program runs, 
+>you will have the chance to change or modify your input one last time. 
 
 You will also be asked whether the file contains information about the start/stop of the recording:
 
@@ -135,14 +135,14 @@ You will also be asked whether the file contains information about the start/sto
 This information is needed to determine registration time. The following convention is implemented in PLMScoRE:  
 
 Determination of start, in preferred order:  
-1. if a start event is defined and that start event is present, this will be taken as the start of the time in bed (TIB) [if more than 1 start event are present, the latest one will be taken]   
-2. if no start event is present but sleep is scored, the first scored wake/sleep epoch is taken as the start  
-3. if no start event is present and no sleep is scored, it will be assumed that the registration started 30 s before the first event (any of LM, arousal, respiration)    
+  1. if a start event is defined and that start event is present, this will be taken as the start of the time in bed (TIB) [if more than 1 start event are present, the latest one will be taken]   
+  2. if no start event is present but sleep is scored, the first scored wake/sleep epoch is taken as the start  
+  3. if no start event is present and no sleep is scored, it will be assumed that the registration started 30 s before the first event (any of LM, arousal, respiration)    
 
 Determination of stop, in preferred order:  
-1. if a stop event is defined and that stop event is present, this will be taken as the start of the TIB [if more than 1 stop event are present, the latest one will be taken]  
-2. if no stop event is present but sleep is scored, the last scored wake/sleep epoch is taken as the stop  
-3. if no stop event is present and no sleep is scored, it will be assumed that the registration stopped 30 s after the last event (any of LM, arousal, respiration)  
+  1. if a stop event is defined and that stop event is present, this will be taken as the start of the TIB [if more than 1 stop event are present, the latest one will be taken]  
+  2. if no stop event is present but sleep is scored, the last scored wake/sleep epoch is taken as the stop  
+  3. if no stop event is present and no sleep is scored, it will be assumed that the registration stopped 30 s after the last event (any of LM, arousal, respiration)  
 
 The penultimate question concerns the WASM 2016 rules. For the identification of respiratory event associated leg movements there are two different criteria and you can choose which one you want to use:  
 
