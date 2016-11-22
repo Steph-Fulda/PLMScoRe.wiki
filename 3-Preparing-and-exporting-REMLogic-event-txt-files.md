@@ -26,5 +26,20 @@ Finally, in the `Event Filter` window make sure that no filters are selected.
 
 If you now confirm your selection with `ok`, a REMLogic event txt file will be saved. 
 
+####The REMLogic event txt file
+You can open the exported REMLogic event txt file with any text editor, for example _Notepad_, and look at it. What you will see should hopefully look something like this:
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_5.jpg)
+
+This is the first part, it gives the recording details and then a long list of all events/annotations that you exported. Further down, the event table is found that looks similar to this, if you exported 6 columns:
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_6a.jpg)
+
+or if you exported only the 4 mandatory columns:
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_6b.jpg)
+
+This file will be the only input you need to use the PLM scoring program. Do not change anything. You are now ready to start PLMScoRe. 
+
 
 
