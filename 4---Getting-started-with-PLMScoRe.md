@@ -155,74 +155,84 @@ The penultimate question concerns the WASM 2016 rules. For the identification of
 
 There are some [good arguments](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4288611/) to choose option [1] and that is something I would definitely recommend.
 
-Finally, you can also choose what kind of output you would like to have:  
+Finally, you can also choose what kind of output you would like to have: 
+ 
     What kind of output would you like to have? (multiple outputs possible)
        [1] screen
        [2] csv file
        [3] pdf 
-    Please input number(s):     
-Choosing `screen`will print a summary table on the R console and plots the IMI distribution in R. `csv file` will save a large comma-separated file with all information about leg movements that can be derived from the recording. `pdf` will save a one-page pdf file with the summary table and the IMI plots. Per convention, if files are generated and saved, these will be saved in the same folder where the REMLogic event txt file is located and with the same name as this txt file.
+    Please input number(s):   
+  
+Choosing `screen`will print a summary table on the R console and plots the IMI distribution in R. `csv file` will save a large comma-separated file with [all information](https://github.com/Steph-Fulda/PLMScoRe/wiki/6---PLMScoRe-results-and-output) about leg movements that can be derived from the recording. `pdf` will save a one-page pdf file with the summary table and the IMI plots. Per convention, if files are generated and saved, these will be saved in the same folder where the REMLogic event txt file is located and with the same name as this txt file.
 
+Ok, nearly there! Finally (promise!) you will see all the choices have you made:  
 
+    THESE ARE YOUR SPECIFICATIONS:    
+    Global:Legs:  
+       Left leg channel name :  EMG.Tibialis-Leg.Left   
+       Right leg channel name :  EMG.Tibialis-Leg.Right   
+       Left leg LM event names :    
+            PLM-LM  
+            PLM-RRLM  
+       Right leg LM event names :    
+           PLM-LM  
+           PLM-RRLM  
+    Sleep:  
+	 Sleep scored :  1   
+	 Wake annotation name(s) :  SLEEP-S0   
+	 N1 annotation name(s) :  SLEEP-S1   
+	 N2 annotation name(s) :  SLEEP-S2   
+	 N3 annotation name(s) :  SLEEP-S3   
+	 REM annotation name(s) :  SLEEP-REM   
+    Arousal:  
+	 Arousals scored :  1   
+	 Arousal event names :    
+		AROUSAL  
+		AROUSAL-APNEA  
+		AROUSAL-HYPOPNEA  
+		AROUSAL-PLM  
+		AROUSAL-RESP  
+    Respiration:  
+	 Respiratory events scored :  1   
+	 Respiratory event names :    
+		APNEA  
+		APNEA-CENTRAL  
+		APNEA-MIXED  
+		APNEA-OBSTRUCTIVE  
+		HYPOPNEA  
+		HYPOPNEA-CENTRAL  
+		HYPOPNEA-MIXED  
+		HYPOPNEA-OBSTRUCTIVE  
+    Start/Stop events:  
+	 Start/Stop events present :  1   
+	 Start/Lights off event name :  LIGHTS-OFF   
+	 Stop/Lights on event name :  LIGHTS-ON   
+    REMLogic text file specifications:  
+	 Time format :  %Y-%m-%dT%H:%M:%OS   
+	 Number of columns :  6   
+	 Start time column number :  3   
+	 Event column number :  4   
+	 Duration column number :  5   
+	 Channel location column number :  6   
+	 Sleep stage column number (if present) :  1   
 
-THESE ARE YOUR SPECIFICATIONS:
+    Local:  
+	REMLogic event txt file: D:\RLS\Scoring\XYZ-Events.txt   
+	PLMS scoring rules: WASM20016  
+	Respiratory event related LM: -2.0 s to + 10.25 s (recommended)  
+	 Output option(s) :  screen   
+    Do you want to change any of the specifications?(y/n or 1/0)   
 
-Global:Legs:
-	 Left leg channel name :  EMG.Tibialis-Leg.Left 
-	 Right leg channel name :  EMG.Tibialis-Leg.Right 
-	 Left leg LM event names :  
-		PLM-LM
-		PLM-RRLM
-	 Right leg LM event names :  
-		PLM-LM
-		PLM-RRLM
-Sleep:
-	 Sleep scored :  1 
-	 Wake annotation name(s) :  SLEEP-S0 
-	 N1 annotation name(s) :  SLEEP-S1 
-	 N2 annotation name(s) :  SLEEP-S2 
-	 N3 annotation name(s) :  SLEEP-S3 
-	 REM annotation name(s) :  SLEEP-REM 
-Arousal:
-	 Arousals scored :  1 
-	 Arousal event names :  
-		AROUSAL
-		AROUSAL-APNEA
-		AROUSAL-HYPOPNEA
-		AROUSAL-PLM
-		AROUSAL-RESP
-Respiration:
-	 Respiratory events scored :  1 
-	 Respiratory event names :  
-		APNEA
-		APNEA-CENTRAL
-		APNEA-MIXED
-		APNEA-OBSTRUCTIVE
-		HYPOPNEA
-		HYPOPNEA-CENTRAL
-		HYPOPNEA-MIXED
-		HYPOPNEA-OBSTRUCTIVE
-Start/Stop events:
-	 Start/Stop events present :  1 
-	 Start/Lights off event name :  LIGHTS-OFF 
-	 Stop/Lights on event name :  LIGHTS-ON 
-REMLogic text file specifications:
-	 Time format :  %Y-%m-%dT%H:%M:%OS 
-	 Number of columns :  6 
-	 Start time column number :  3 
-	 Event column number :  4 
-	 Duration column number :  5 
-	 Channel location column number :  6 
-	 Sleep stage column number (if present) :  1 
+This is your last chance to change the input parameters. If you choose to do so, you can further choose which of the parameters you want to change.
+> If you want to change annotations you can profit from the convention that selecting [2] scored annotations will _overwrite_ any existing annotations, while [1] all annotations will add to existing ones. So if you want to remove an annotation, first select [2].  
 
-Local:
-	REMLogic event txt file: F:\HypnoLaus RRLM\ScoringSF\1074-Events-SF.txt
-	PLMS scoring rules: WASM20016
-	Respiratory event related LM: -2.0 s to + 10.25 s (recommended)
-	 Output option(s) :  screen 
-Do you want to change any of the specifications?(y/n)   n
-Everything seems to be ok
-Do you want to save the specification file?(y/n)   n
+After all that hard work, the program runs a preliminary check on the input parameters and if everything is ok, you will have the opportunity to save the specification file.  
+
+    Everything seems to be ok  
+    Do you want to save the specification file?(y/n or 1/0)  
+
+I recommend to do that, so you save some time the next time around. Even if you load and existing specification file, you will still have the option to change selected parameters, so it will be quicker in any case.
+   
 THANK YOU, that seems to be all.
 
 Running final check...
