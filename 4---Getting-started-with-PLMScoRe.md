@@ -145,6 +145,7 @@ Determination of stop, in preferred order:
 3. if no stop event is present and no sleep is scored, it will be assumed that the registration stopped 30 s after the last event (any of LM, arousal, respiration)  
 
 The penultimate question concerns the WASM 2016 rules. For the identification of respiratory event associated leg movements there are two different criteria and you can choose which one you want to use:  
+
     Which set of PLMS rules do you want to choose?  
     Currently, only the newest WASM (IRLSSG/EURLSSG) 2016 rules are implemented.  
 
