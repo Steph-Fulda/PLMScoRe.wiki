@@ -90,513 +90,81 @@ By now, you have specified all the information needed to know how to read in the
 
 Next, you will see a list of all events that have been scored on your respective leg channels and you will be asked to identify all events that denote leg movement events.
 
+	1 - PLM
+	2 - PLM-LM
+	3 - PLM-RRLM
+    LEFT Leg: Please select all events that denote single LM:   
+    *** If there is more than one, use R notation eg. 1,2,3 or 1:3, or 1,2,5:7
+
+You will be asked to indicate which of these are events that denote leg movements. This is asked separately for the left and the right leg channel.
+
+    Right Leg: Please select all events that denote single LM:   
+    *** If there is more than one, use R notation eg. 1,2,3 or 1:3, or 1,2,5:7  
+
 >"It might be tempting to select the entry __PLM__ but in my experience REMLogic uses *PLM* to denote the PLM *series* and not single leg movement events. If you are unsure, whether this is also the case in your program, I suggest opening the recording and checking what got named *PLM*, if it is the series it will show a long event spanning over 4 or more leg movements."
 
+In this first step, the program presented you with the list of events that had been found as annotations on the leg channels in this recording. If you want to score only the present recording that is all you need. If you want to set up this information to work also with other recordings, you may want to select additional events that have not been scored in the present night but might be found in other recordings. These events will be part of the general event list found in the header of the event file. The program will ask you whether you want to select additional events:
 
-Please select LEFT leg channel.
-Put in number:   5
+`Do you want to select additional LM events from the list of all annotations?(y/n or 1/0)`  
 
-Please select RIGHT leg channel.
-Put in number:   6
-	1 - PLM
-	2 - PLM-LM
-	3 - PLM-RRLM
-*** 'PLM' often or always denote the PLM series and NOT single LM,
- consider carefully if you want choose it!
-LEFT Leg: Please select all events that denote single LM: 
- *** If there is more than one, please separate with commas (eg. 1,2,3)
-Put in number(s):   2,3
-	1 - PLM
-	2 - PLM-LM
-	3 - PLM-RRLM
-*** 'PLM' often or always denote the PLM series and NOT single LM,
- consider carefully if you want choose it!
-RIGHT Leg: Please select all events that denote single LM: 
- *** If there is more than one, please separate with commas (eg. 1,2,3)
-Put in number(s):   2,3
-Do you want to select additional LM events from the list of all annotations?
-(y/n)   n
-Do you have sleep scorings? (y/n)   y
-	1 - N/A
-	2 - SLEEP-REM
-	3 - SLEEP-S0
-	4 - SLEEP-S1
-	5 - SLEEP-S2
-	6 - SLEEP-S3
-These are your sleep annotations:
-Which event denotes WAKE?
-Put in number(s):   3
-Which event denotes sleep stage N1?
-Put in number(s):   4
-Which event denotes sleep stage N2?
-Put in number(s):   5
-Which event denotes sleep stage N3?
-Put in number(s):   6
-Which event denotes sleep stage REM?
-Put in number(s):   2
-Do you want to select (additional) sleep stage annotations? (y/n)   n
-Are there arousal events? (y/n)   y
-*** [1] 'all annotations' refers to the complete list of annotations
-         given in the header of the REMLogic event file.
-    [2] 'scored annotations' refer to annotations used in this particular 
-         scoring session, and found in the events column of the REMLogic event file.
-Do you want to select annotations from
- [1] all annotations or
- [2] scored anotations?
-Put in number:   2
-	1 - APNEA-CENTRAL
-	2 - APNEA-MIXED
-	3 - APNEA-OBSTRUCTIVE
-	4 - AROUSAL
-	5 - AROUSAL-APNEA
-	6 - AROUSAL-HYPOPNEA
-	7 - AROUSAL-PLM
-	8 - AROUSAL-RESP
-	9 - DESAT
-	10 - HYPOPNEA
-	11 - LIGHTS-OFF
-	12 - LIGHTS-ON
-	13 - PLM
-	14 - PLM-LM
-	15 - PLM-RRLM
-	16 - POSITION-LEFT
-	17 - POSITION-PRONE
-	18 - POSITION-RIGHT
-	19 - POSITION-SUPINE
-	20 - POSITION-UNKNOWN
-	21 - RESP-BREATH-I
-	22 - RESP-MOVEMENT-PARADOXICAL
-	23 - RESP-MOVEMENT-STOP
-	24 - RESP-RMI
-	25 - SIGNAL-ARTIFACT
-	26 - SLEEP-REM
-	27 - SLEEP-S0
-	28 - SLEEP-S1
-	29 - SLEEP-S2
-	30 - SLEEP-S3
-*** If there is more than one, please separate with commas (eg. 1,2,3)
-Which events are arousal events?   
-Put in number(s):   4,5,6,7,8
-Do you want to select further events from all annotations?(y/n)    n
-Are there respiratory events? (y/n)   y
-*** [1] 'all annotations' refers to the complete list of annotations
-         given in the header of the REMLogic event file.
-    [2] 'scored annotations' refer to annotations used in this particular 
-         scoring session, and found in the events column of the REMLogic event file.
-Do you want to select annotations from
- [1] all annotations or
- [2] scored anotations?
-Put in number:   2
-	1 - APNEA-CENTRAL
-	2 - APNEA-MIXED
-	3 - APNEA-OBSTRUCTIVE
-	4 - AROUSAL
-	5 - AROUSAL-APNEA
-	6 - AROUSAL-HYPOPNEA
-	7 - AROUSAL-PLM
-	8 - AROUSAL-RESP
-	9 - DESAT
-	10 - HYPOPNEA
-	11 - LIGHTS-OFF
-	12 - LIGHTS-ON
-	13 - PLM
-	14 - PLM-LM
-	15 - PLM-RRLM
-	16 - POSITION-LEFT
-	17 - POSITION-PRONE
-	18 - POSITION-RIGHT
-	19 - POSITION-SUPINE
-	20 - POSITION-UNKNOWN
-	21 - RESP-BREATH-I
-	22 - RESP-MOVEMENT-PARADOXICAL
-	23 - RESP-MOVEMENT-STOP
-	24 - RESP-RMI
-	25 - SIGNAL-ARTIFACT
-	26 - SLEEP-REM
-	27 - SLEEP-S0
-	28 - SLEEP-S1
-	29 - SLEEP-S2
-	30 - SLEEP-S3
-*** If there is more than one, please separate with commas (eg. 1,2,3)
-Which events are respiratory events?   
-Put in number(s):   1,2,3
-Do you want to select further events from all annotations?(y/n)    y
-	1 - -10 - 100
-	2 - -15 - 100
-	3 - -5 - 100
-	4 - 0
-	5 - 1
-	6 - 10 - 100
-	7 - 100
-	8 - 15 - 100
-	9 - 15 VS -10 STIM 100
-	10 - 2
-	11 - 20 -100
-	12 - 3
-	13 - 4
-	14 - 44
-	15 - 5
-	16 - 5 - 100
-	17 - 6
-	18 - 7
-	19 - 8
-	20 - 9
-	21 - A1
-	22 - A2
-	23 - A3
-	24 - ACTIVITY-MOVE
-	25 - ADE1
-	26 - ADE2
-	27 - ADE3
-	28 - ADE4
-	29 - ADE5
-	30 - AM
-	31 - ANALYSIS-START
-	32 - ANALYSIS-STOP
-	33 - ANIMAL-DS
-	34 - ANIMAL-MT
-	35 - ANIMAL-PS
-	36 - ANIMAL-SWS1
-	37 - ANIMAL-SWS2
-	38 - ANIMAL-UNSPECIFIED
-	39 - ANIMAL-WAKE
-	40 - ANIMAL-WAKE-ACTIVE
-	41 - ANIMALINFO
-	42 - APNEA
-	43 - APNEA-CENTRAL
-	44 - APNEA-MIXED
-	45 - APNEA-OBSTRUCTIVE
-	46 - AROUSAL
-	47 - AROUSAL-APNEA
-	48 - AROUSAL-DESAT
-	49 - AROUSAL-HYPOPNEA
-	50 - AROUSAL-LM
-	51 - AROUSAL-PLM
-	52 - AROUSAL-RERA
-	53 - AROUSAL-RESP
-	54 - AROUSAL-SNORE
-	55 - AROUSAL-SPONT
-	56 - AS-APNEA
-	57 - AS-BREATH
-	58 - AS-HYPOPNEA
-	59 - AS-SETTINGS
-	60 - AUDIO-DICTATION
-	61 - AUTONOMIC
-	62 - AUTONOMIC-DESAT
-	63 - AUTONOMIC-LM
-	64 - AUTONOMIC-RESP
-	65 - AUTONOMIC-RESPDESAT
-	66 - AUTONOMIC-SPONT
-	67 - AV-CLIP
-	68 - AV-MARK-IN
-	69 - AV-MARK-OUT
-	70 - Arm movement
-	71 - Attivazione TA dx
-	72 - Attivazione TA sx
-	73 - Attivazione aa sup dx
-	74 - Attivazione aa sup sx
-	75 - B1
-	76 - B2
-	77 - BASELINE-ANIMAL-DS
-	78 - BASELINE-ANIMAL-PS
-	79 - BASELINE-ANIMAL-SWS1
-	80 - BASELINE-ANIMAL-SWS2
-	81 - BASELINE-ANIMAL-WAKE
-	82 - BASELINE-ANIMAL-WAKE-ACTIVE
-	83 - BATTERY_CRITICAL
-	84 - BATTERY_LOW
-	85 - BIOCAL-EYES-BLINK
-	86 - BIOCAL-EYES-CLOSED
-	87 - BIOCAL-EYES-OPEN
-	88 - BIOCAL-FLOW-DEEP
-	89 - BIOCAL-FLOW-HOLD
-	90 - BIOCAL-FLOW-NASAL
-	91 - BIOCAL-FLOW-NORMAL
-	92 - BIOCAL-FLOW-ORAL
-	93 - BIOCAL-LOOK-DOWN
-	94 - BIOCAL-LOOK-LEFT
-	95 - BIOCAL-LOOK-RIGHT
-	96 - BIOCAL-LOOK-UP
-	97 - BIOCAL-SNORE-LOUD
-	98 - BIOCAL-SNORE-MODERATE
-	99 - BIOCAL-SNORE-SOFT
-	100 - BIOCAL-TEETH-GRIND
-	101 - BIOCAL-TOES-LEFT-DOWN
-	102 - BIOCAL-TOES-RIGHT-DOWN
-	103 - BUTTON
-	104 - BUTTON-BU
-	105 - Baisse PWA
-	106 - C
-	107 - CAP-A1
-	108 - CAP-A2
-	109 - CAP-A3
-	110 - CAP-B
-	111 - CAP-NCAP
-	112 - CSR
-	113 - DESAT
-	114 - DEVICE-CALIBRATION-OFF
-	115 - DEVICE-CALIBRATION-ON
-	116 - DEVICE-CONNECT
-	117 - DEVICE-CONNECT-BU
-	118 - DEVICE-CONNECT-PU
-	119 - DEVICE-DISCONNECT
-	120 - DEVICE-DISCONNECT-BU
-	121 - DEVICE-DISCONNECT-PU
-	122 - DISK_FULL
-	123 - DISPLAY-CHANGE-RECORDING
-	124 - DISPLAY-CHANGE-SCORING
-	125 - EEG-EYES-CLOSED
-	126 - EEG-EYES-OPEN
-	127 - EEG-HYPERVENTILATION-START
-	128 - EEG-HYPERVENTILATION-STOP
-	129 - EEG-MOVING
-	130 - EEG-PHOTICSIMULATION-START
-	131 - EEG-PHOTICSIMULATION-STOP
-	132 - EEG-POSTHYPERVENTILATION-START
-	133 - EEG-POSTHYPERVENTILATION-STOP
-	134 - EEG-SWALLOW
-	135 - EEG-TALKING
-	136 - EKG-AFIBRILLATION
-	137 - EKG-ARRHYTHMIA
-	138 - EKG-ASYTOLE
-	139 - EKG-BRADYCARDIA
-	140 - EKG-NCTACHYCARDIA
-	141 - EKG-STACHYCARDIA
-	142 - EKG-TACHYCARDIA
-	143 - EKG-WCTACHYCARDIA
-	144 - EMG-ALMA
-	145 - EMG-EFM
-	146 - EMG-HFT
-	147 - EMG-PhasicBrux
-	148 - EMG-PhasicRBD
-	149 - EMG-RMD
-	150 - EMG-TonicBrux
-	151 - EMG-TonicRBD
-	152 - EPILEPSY-SPIKES
-	153 - EQUIPMENT-AUTORESUME
-	154 - EQUIPMENT-INTERRUPT
-	155 - EQUIPMENT-NOSTORAGE
-	156 - EQUIPMENT-OUTOFSTORAGE
-	157 - EXPORT-START
-	158 - EXPORT-STOP
-	159 - Event
-	160 - Event T0 EEG
-	161 - Event T0 movement
-	162 - FLOWGENERATOR-APAP
-	163 - FLOWGENERATOR-ASV
-	164 - FLOWGENERATOR-CPAP
-	165 - FLOWGENERATOR-OPTIMAL-START
-	166 - FLOWGENERATOR-OPTIMAL-STOP
-	167 - FLOWGENERATOR-START
-	168 - FLOWGENERATOR-STOP
-	169 - FLOWGENERATOR-VAUTO
-	170 - FLOWGENERATOR-VPAP
-	171 - GF
-	172 - HEARTRATE-INCREASE
-	173 - HYPOPNEA
-	174 - HYPOPNEA-CENTRAL
-	175 - HYPOPNEA-MIXED
-	176 - HYPOPNEA-OBSTRUCTIVE
-	177 - Hypopnea central
-	178 - IMPEDANCE-ERROR
-	179 - IMPEDANCE-FAILED
-	180 - IMPEDANCE-PASSED
-	181 - IMPEDANCE-REFERENCE
-	182 - IMPEDANCE-START
-	183 - INJECTION
-	184 - Insp
-	185 - LIGHTS-OFF
-	186 - LIGHTS-ON
-	187 - Left leg movement
-	188 - MACHINECAL-INVALID
-	189 - MACHINECAL-VALID
-	190 - MCAP-A1
-	191 - MCAP-A2
-	192 - MCAP-A3
-	193 - Mov oculari per REM
-	194 - NM
-	195 - OXYGEN-FLOW
-	196 - Occhi aperti
-	197 - Occhi chiusi
-	198 - PEDIATRIC-RESP-BASELINE
-	199 - PEDSLEEP-AS
-	200 - PEDSLEEP-IS
-	201 - PEDSLEEP-QS
-	202 - PEDSLEEP-W
-	203 - PHOTIC-FLASH
-	204 - PHOTIC-SEQUENCE-START
-	205 - PLM
-	206 - PLM-LM
-	207 - PLM-RRLM
-	208 - POSITION-LEFT
-	209 - POSITION-PRONE
-	210 - POSITION-RIGHT
-	211 - POSITION-SUPINE
-	212 - POSITION-UNKNOWN
-	213 - POSITION-UPRIGHT
-	214 - POWER-LOSS
-	215 - PRINT-START
-	216 - PRINT-STOP
-	217 - PWA
-	218 - RESERVED-SELECTION
-	219 - RESP-BREATH-APNEIC
-	220 - RESP-BREATH-CHEYNESTOKES
-	221 - RESP-BREATH-CRESC
-	222 - RESP-BREATH-CSCYCLE
-	223 - RESP-BREATH-DECRESC
-	224 - RESP-BREATH-E
-	225 - RESP-BREATH-FL
-	226 - RESP-BREATH-HYPERPNEIC
-	227 - RESP-BREATH-HYPOVENTILATION
-	228 - RESP-BREATH-I
-	229 - RESP-BREATH-PERIODICBREATHING
-	230 - RESP-BREATH-SIGH
-	231 - RESP-FLI
-	232 - RESP-MOVEMENT-PARADOXICAL
-	233 - RESP-MOVEMENT-STOP
-	234 - RESP-RERA
-	235 - RESP-RMI
-	236 - ROOMAIR-START
-	237 - ROOMAIR-STOP
-	238 - RR
-	239 - RRCount
-	240 - Ra
-	241 - Respira con la bocca
-	242 - Right Leg Movement
-	243 - S1a
-	244 - S2a
-	245 - S3a
-	246 - S4a
-	247 - SAMPLE PERIOD
-	248 - SENSOR-ALARM
-	249 - SIGNAL-ARTIFACT
-	250 - SIGNAL-ARTIFACT-ALL
-	251 - SIGNAL-BASELINE
-	252 - SIGNAL-IMPEDANCE
-	253 - SIGNAL-QUALITY-LOW
-	254 - SLEEP-KCOMPLEX
-	255 - SLEEP-LM
-	256 - SLEEP-MT
-	257 - SLEEP-N
-	258 - SLEEP-PLM
-	259 - SLEEP-REM
-	260 - SLEEP-RM
-	261 - SLEEP-S0
-	262 - SLEEP-S1
-	263 - SLEEP-S2
-	264 - SLEEP-S3
-	265 - SLEEP-S4
-	266 - SLEEP-SM
-	267 - SLEEP-SPINDLE
-	268 - SLEEP-SPINDLE-BLOCK
-	269 - SLEEP-SPINDLE-SYNC
-	270 - SLEEP-TNREM
-	271 - SLEEP-TREM
-	272 - SLEEP-UNSCORED
-	273 - SNORE
-	274 - SNORE-SINGLE
-	275 - STICKYNOTE
-	276 - STIM 100
-	277 - Sample
-	278 - Sample NREM
-	279 - Sample REM
-	280 - Simula masticazione
-	281 - Simula russamento
-	282 - Stim
-	283 - TEXT
-	284 - Trattiene il repiro
-	285 - UARS
-	286 - VIDEO-CUT
-	287 - VIDEO-CUT-START
-	288 - VIDEO-CUT-STOP
-	289 - VIDEO-START
-	290 - VIDEO-SYNC
-	291 - WAKE_ART
-	292 - Wa
-	293 - a
-	294 - bizarre
-	295 - bruxism
-	296 - c
-	297 - d
-	298 - début
-	299 - fab
-	300 - gp
-	301 - grosse fuit
-	302 - h
-	303 - hypopnée sur PWA
-	304 - injection
-	305 - j
-	306 - n
-	307 - p
-	308 - pression 0- 100
-	309 - r
-	310 - s
-	311 - sample
-	312 - ss
-	313 - t
-	314 - w
-	315 - ÄDE2
-	316 - ÄDE3
-*** If there is more than one, please separate with commas (eg. 1,2,3)
-Which events are respiratory events?   
-Put in number(s):   42,43,44,45,173,174,175,176
-Are there events denoting start/stop or lights off/lights on? (y/n)   y
-*** [1] 'all annotations' refers to the complete list of annotations
-         given in the header of the REMLogic event file.
-    [2] 'scored annotations' refer to annotations used in this particular 
-         scoring session, and found in the events column of the REMLogic event file.
-Do you want to select annotations from
- [1] all annotations or
- [2] scored anotations?
-Put in number:   2
-	1 - APNEA-CENTRAL
-	2 - APNEA-MIXED
-	3 - APNEA-OBSTRUCTIVE
-	4 - AROUSAL
-	5 - AROUSAL-APNEA
-	6 - AROUSAL-HYPOPNEA
-	7 - AROUSAL-PLM
-	8 - AROUSAL-RESP
-	9 - DESAT
-	10 - HYPOPNEA
-	11 - LIGHTS-OFF
-	12 - LIGHTS-ON
-	13 - PLM
-	14 - PLM-LM
-	15 - PLM-RRLM
-	16 - POSITION-LEFT
-	17 - POSITION-PRONE
-	18 - POSITION-RIGHT
-	19 - POSITION-SUPINE
-	20 - POSITION-UNKNOWN
-	21 - RESP-BREATH-I
-	22 - RESP-MOVEMENT-PARADOXICAL
-	23 - RESP-MOVEMENT-STOP
-	24 - RESP-RMI
-	25 - SIGNAL-ARTIFACT
-	26 - SLEEP-REM
-	27 - SLEEP-S0
-	28 - SLEEP-S1
-	29 - SLEEP-S2
-	30 - SLEEP-S3
-*** If there is more than one, please separate with commas (eg. 1,2,3)
-Which events denote 'start' / 'Lights off'?   
-Put in number(s):   11
-Which events denote 'stop' / 'Lights on'?   
-Put in number(s):   12
-Do you want to select further events from all annotations?(y/n)    n
-Which set of PLMS rules do you want to chose?
-Currently, only the newest WASM (IRLSSG/EURLSSG) 2016 rules are implemented.
+If you answer with _y_ or _1_, you will be presented with the list of all annotations and you can select those you want to add.
 
-There are two different criteria for respiratory event related LM:
-			[1] - 2s to +10.25 s (recommended)
-			[2] - 0.5 s to +0.5 s
-Please choose one:   1
-What kind of output would you like to have? (multiple outputs possible)
-	[1] screen
-				[2] txt files
-				[3] pdf
-Please input number(s):   1
+Specifying at least one leg channel and selecting at least one leg movement event is mandatory for the program to run. Information about sleep, arousal, and respiratory events is optional and will be asked next. The next questions all follow the same format. First, you will be asked if the specific information is present in your data. For example:
+
+`Are there arousal events? (y/n of 1/0)` 
+
+If you confirm this, you will be presented with the following choice:
+
+    *** [1] 'all annotations' refers to the complete list of annotations  
+            given in the header of the REMLogic event file.  
+        [2] 'scored annotations' refer to annotations used in this particular   
+            scoring session, and found in the events column of the REMLogic event file.  
+    Do you want to select annotations from  
+     [1] all annotations or  
+     [2] scored annotations?  
+    Put in number:  
+
+All annotations [1] are those events that are in the header of the event file, these are all events that have been defined for the exported category and may or may not be present in this specific recording. In contrast, scored annotations [2] are all event that have been found to be present in this specific recording. Depending on your local practice, [1] may be a very long list while [2] is generally shorter. If you just want to use the program for the present night, it is easier to use [2], if you want to set up a specification for future use with other recordings choosing [1] makes sure that you can include all possible events. If you have selected [2], after you selected events, you will be asked whether you want to choose additional events from [1].
+>If you selected a wrong input or forgot to select and event, do not worry. At the end, before the program runs, 
+>you will have the chance to change or modify your input a last time. 
+
+You will also be asked whether the file contains information about the start/stop of the recording:
+
+`Are there events denoting start/stop or lights off/lights on? (y/n or 1/0)` 
+
+This information is needed to determine registration time. The following convention is implemented in PLMScoRE:  
+
+Determination of start, in preferred order:  
+1. if a start event is defined and that start event is present, this will be taken as the start of the time in bed (TIB) [if more than 1 start event are present, the latest one will be taken]   
+2. if no start event is present but sleep is scored, the first scored wake/sleep epoch is taken as the start  
+3. if no start event is present and no sleep is scored, it will be assumed that the registration started 30 s before the first event (any of LM, arousal, respiration)    
+
+Determination of stop, in preferred order:  
+1. if a stop event is defined and that stop event is present, this will be taken as the start of the TIB [if more than 1 stop event are present, the latest one will be taken]  
+2. if no stop event is present but sleep is scored, the last scored wake/sleep epoch is taken as the stop  
+3. if no stop event is present and no sleep is scored, it will be assumed that the registration stopped 30 s after the last event (any of LM, arousal, respiration)  
+
+The penultimate question concerns the WASM 2016 rules. For the identification of respiratory event associated leg movements there are two different criteria and you can choose which one you want to use:  
+    Which set of PLMS rules do you want to choose?  
+    Currently, only the newest WASM (IRLSSG/EURLSSG) 2016 rules are implemented.  
+
+    There are two different criteria for respiratory event related LM:  
+			[1] - 2s to +10.25 s (recommended)  
+			[2] - 0.5 s to +0.5 s  
+    Please choose one:     
+
+There are some [good arguments](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4288611/) to choose option [1] and that is something I would definitely recommend.
+
+Finally, you can also choose what kind of output you would like to have:  
+    What kind of output would you like to have? (multiple outputs possible)
+       [1] screen
+       [2] csv file
+       [3] pdf 
+    Please input number(s):     
+Choosing `screen`will print a summary table on the R console and plots the IMI distribution in R. `csv file` will save a large comma-separated file with all information about leg movements that can be derived from the recording. `pdf` will save a one-page pdf file with the summary table and the IMI plots. Per convention, if files are generated and saved, these will be saved in the same folder where the REMLogic event txt file is located and with the same name as this txt file.
+
+
+
 THESE ARE YOUR SPECIFICATIONS:
 
 Global:Legs:
