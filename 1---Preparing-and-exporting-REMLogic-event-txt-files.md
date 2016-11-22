@@ -25,4 +25,8 @@ Once you have scored sleep, leg movements, arousals, and respiratory events you 
 ##Exporting REMLogic event txt files
 Once you have scored sleep, leg movements, arousals, and respiratory events you can export this information in a REMLogic event txt file. To do so, open the scored recording in REMLogic. If you just finished scoring, make sure you saved your scoring before you proceed. 
 In REMLogic, from the `File` menu choose `Export` and `Events...`
- 
+
+![Exporting REMLogic events](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_1.jpg) 
+
+In the next window, select all the events you want to export.
+
