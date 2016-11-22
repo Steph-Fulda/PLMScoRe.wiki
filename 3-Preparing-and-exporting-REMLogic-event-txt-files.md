@@ -12,8 +12,16 @@ In the next window, select all the events you want to export:
 
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_2a.jpg)
 
-You choose the type of event from the `Event Palette` and any event/annotation by selecting and adding them. **When in doubt**, choose _All Events_:
+You choose the type of event from the `Event Palette` and any event/annotation by selecting and adding them. You should select all sleep stages, leg movements, arousals, and respiratory events. **When in doubt**, choose _All Events_:
 
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_2b.jpg)
+
+In the `Options`window select `Text format` as the file format, and select `Use ISO Time Stamps` and `Show Location Column`. That is the minimum configuration that will export the events in a table with 4 columns for start time, duration, event label, and location. Optionally, you could additionally select `Show Sleep Stage Column` and/or `Show Position Column`, which will export two more table columns labelled _Position_ and _Sleep Stage_. Make sure you did NOT select the option `Round to Seconds`.
+Finally, in the `Event Filter` window make sure that no filters are selected.
+
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_3.jpg)
+
+If you now confirm your selection with `ok`, a REMLogic event txt file will be saved. 
+
 
 
