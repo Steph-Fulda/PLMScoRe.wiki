@@ -29,7 +29,7 @@ If you now confirm your selection with `ok`, a REMLogic event txt file will be s
 ####The REMLogic event txt file
 You can open the exported REMLogic event txt file with any text editor, for example _Notepad_, and look at it. What you will see should hopefully look something like this:
 
-![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_5.jpg)
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_5a.jpg)
 
 This is the first part, it gives the recording details and then a long list of all events/annotations that you exported. Further down, the event table is found that looks similar to this, if you exported 6 columns:
 
