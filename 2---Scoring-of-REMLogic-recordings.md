@@ -16,6 +16,4 @@ If you want to quantify the PLMS-arousal index, you should also score arousals i
 ####Respiratory events
 Especially in patients with obstructive sleep apnea, identification of respiratory event associated leg movement is an important step. The current WASM 2016 recommend to score two PLM indices, one considering all LM and another considering only LM that are not associated to respiratory events. Respiratory events that are considered are apneas (obstructive, mixed, central), hypopneas (obstructive, central), and respiratory effort related arousals (RERAs).
 
-Once you have scored sleep, leg movements, arousals, and respiratory events you can export this information in a REMLogic event txt file.
-
-
+Once you have scored sleep, leg movements, arousals, and respiratory events you can [export this information in a REMLogic event txt file](https://github.com/Steph-Fulda/PLMScoRe/wiki/3-Preparing-and-exporting-REMLogic-event-txt-files).
