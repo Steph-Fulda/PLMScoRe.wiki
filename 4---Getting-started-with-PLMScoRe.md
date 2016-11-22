@@ -163,7 +163,7 @@ Finally, you can also choose what kind of output you would like to have:
        [3] pdf 
     Please input number(s):   
   
-Choosing `screen`will print a summary table on the R console and plots the IMI distribution in R. `csv file` will save a large comma-separated file with [all information](https://github.com/Steph-Fulda/PLMScoRe/wiki/6---PLMScoRe-results-and-output) about leg movements that can be derived from the recording. `pdf` will save a one-page pdf file with the summary table and the IMI plots. Per convention, if files are generated and saved, these will be saved in the same folder where the REMLogic event txt file is located and with the same name as this txt file.
+Choosing `screen`will print a summary table on the R console and plots the IMI distribution in R. `csv file` will save a large comma-separated file with [all information](https://github.com/Steph-Fulda/PLMScoRe/wiki/5---PLMScoRe-results-and-output) about leg movements that can be derived from the recording. `pdf` will save a one-page pdf file with the summary table and the IMI plots. Per convention, if files are generated and saved, these will be saved in the same folder where the REMLogic event txt file is located and with the same name as this txt file.
 
 Ok, nearly there! Finally (promise!) you will see all the choices have you made:  
 
@@ -231,16 +231,16 @@ After all that hard work, the program runs a preliminary check on the input para
     Everything seems to be ok  
     Do you want to save the specification file?(y/n or 1/0)  
 
-I recommend to do that, so you save some time the next time around. Even if you load and existing specification file, you will still have the option to change selected parameters, so it will be quicker in any case.
+I recommend to do that, so you save some time the next time around. Even if you load and existing specification file, you will still have the option to change selected parameters, so it will be quicker in any case. If everything went ok, you will see some variation of the following on the screen:  
    
-THANK YOU, that seems to be all.
+    THANK YOU, that seems to be all.  
 
-Running final check...
+    Running final check...  
 
-BASIC INFO:
+    BASIC INFO:    
 
-	Registration started: 	2013-04-11 21:11:01
-	Registration stopped: 	2013-04-12 07:34:50
+	Registration started: 	2013-05-11 21:11:01
+	Registration stopped: 	2013-05-12 07:34:50
 	Time in bed:		10:23:49.534
 	Total sleep time:	08:13:60.000
 
@@ -250,15 +250,6 @@ BASIC INFO:
 	No. arousal events:	239
 	No. respiratory events:	248
 
-PLMScoRing started...
+    PLMScoRing started...  
 
-	Left LMA events < 0.5 s (will be removed):  31
-	Right LMA events < 0.5 s (will be removed):  38
-	Monolateral nonCLM events (> 10 s): 37
-	Bilateral LM created: 288	[265 CLM, 23 nonCLM]
-	Number of respiratory CLM: 171
-	
-
-```{r setup, include=FALSE}
-knitr::opts_chunk$set(echo = TRUE)
-```
+If you do, CONGRATULATIONS!!! See what comes [next](https://github.com/Steph-Fulda/PLMScoRe/wiki/5---PLMScoRe-results-and-output).
