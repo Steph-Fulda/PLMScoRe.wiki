@@ -1,7 +1,3 @@
-#Preparing and exporting REMLogic event txt files
-
-The program takes the information about scored events such as leg movements, sleep, arousals, and respiratory events as input and produces a set of descriptive information including various indices about periodic leg movements (PLM) according to the new WASM 2016 rules. At the moment the only input format implemented are REMLogic event files. In the following we will describe how to prepare and export these files.
-
 ##Scoring of REMLogic recordings
 ####Sleep
 The program assumes that sleep has been scored based on the current [AASM standards](http://www.aasmnet.org/scoringmanual/), i.e. each epoch is scored as _wake_, _N1_, _N2_, _N3_, or _REM_. When using the program for the first time, you will be asked which annotations denote wake, N1, N2 etc.. This will provide the opportunity to accommodate non-standard sleep stage annotations. For example, if you scored stage 3 and stage 4 (according to Rechtschaffen & Kales, 1968) you can specify that both of these denote N3 sleep. Some support is available for non-standard epoch lengths, i.e. lengths different from 30 s, but this has not been extensively tested. 
