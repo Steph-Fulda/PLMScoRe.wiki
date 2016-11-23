@@ -11,11 +11,11 @@ TODO
 
 You are all set to start. Next in R type:
 ```{r, eval=FALSE}
-startPLMScoRe()
+StartPLMScoRe()
 ```
 Better still, to have the output available after running the function, type
 ```{r, eval=FALSE}
-plmresults<-startPLMScoRe()
+plmresults<-StartPLMScoRe()
 ```
 <span style="color:blue">`Please select REMLogic event file...`</span>
 
