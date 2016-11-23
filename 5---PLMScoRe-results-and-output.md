@@ -33,17 +33,21 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
 
 **IMI plots** will be shown, iIf you have chosen `screen` or `pdf` as output
  * for CLMS and CLMSnr on a linear and log scale  
+![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/IMI_plots.jpeg)
+
+###Output options
+#### screen
+ * Table with main indices and table with main numbers and IMI plots 
+  
+#### pdf  
+ * Table with main indices and IMI plots (will be generated and saved)  
+
+#### csv  
+ * Table with all descriptive information (will be generated and saved)  
 
 
 
-### screen
-table of numbers and indices and imi plots
 
-### pdf
-table of indices and imi plots
-
-### csv
-csv file with all information
 
 ### R object
 output structure, RLs, o1, d1
