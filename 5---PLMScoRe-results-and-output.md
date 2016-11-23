@@ -10,7 +10,7 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
 
 **Leg movement descriptors** will include _all_ combinations of the following categories:
  * Leg movement type: candidate leg movements (CLM), periodic leg movements (PLM), non candidate leg movements (nonCLM)
- * Side: all, left (l), right (r), bilateral (b)
+ * Side: all, left (l), right (r), bilateral (b), monolateral (m)
  * Associated to respiratory events: yes (r), no (nr)
  * Associated to arousals: yes (a)
  * Statistic: number, no./hour, duration (mean, SD, min, max)  
@@ -31,7 +31,7 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
  * Arousals: number, no./hour  
  * Sleep/wake: duration in decimale hours of TIB, TST, Wake, N1, N2, N3, REM, NREM
 
-**IMI plots** will be shown, iIf you have chosen `screen` or `pdf` as output
+**IMI plots** will be shown, if you have chosen `screen` or `pdf` as output
  * for CLMS and CLMSnr on a linear and log scale  
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/IMI_plots.jpeg)
 
@@ -45,7 +45,7 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
 #### csv  
  * Table with all descriptive information (will be generated and saved)  
 
-
+In addition, PLMScoRe will also return a PLMScore object in R that can be used to derive further information.
 
 
 
