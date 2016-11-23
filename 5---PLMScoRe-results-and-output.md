@@ -45,9 +45,4 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
 #### csv  
  * Table with all descriptive information (will be generated and saved)  
 
-In addition, PLMScoRe will also return a PLMScore object in R that can be used to derive further information.
-
-
-
-### R object
-output structure, RLs, o1, d1
+In addition, PLMScoRe will also return a [PLMScore object](https://github.com/Steph-Fulda/PLMScoRe/wiki/6-The-PLMScoRe-object) in R that can be used to derive further information.
