@@ -1,0 +1,1 @@
+`plmresult<-PLMScoRe()`
