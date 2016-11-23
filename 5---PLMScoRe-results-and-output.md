@@ -31,6 +31,11 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
  * Arousals: number, no./hour  
  * Sleep/wake: duration in decimale hours of TIB, TST, Wake, N1, N2, N3, REM, NREM
 
+**IMI plots** will be shown, iIf you have chosen `screen` or `pdf` as output
+ * for CLMS and CLMSnr on a linear and log scale  
+
+
+
 ### screen
 table of numbers and indices and imi plots
 
