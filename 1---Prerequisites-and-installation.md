@@ -22,7 +22,7 @@ In R/RStudio make sure you have installed and loaded `devtools`. (if you want to
   
 Problems that sometimes have been known to occur are somewhere in the notorious and ever changing landscape of windows user permissions which may affect the ability to decompress of tar files and can easily cost you hours to figure out. So if that does not work, do not waste time, use the fail-safe method described above.
 
-If you have already exported a [REMLogic event txt file](https://github.com/Steph-Fulda/PLMScoRe/wiki/3-Preparing-and-exporting-REMLogic-event-txt-files) you are now ready [to start with PLMScoRe]
+If you have already exported a [REMLogic event txt file](https://github.com/Steph-Fulda/PLMScoRe/wiki/3-Preparing-and-exporting-REMLogic-event-txt-files) you are now ready [to start with PLMScoRe](https://github.com/Steph-Fulda/PLMScoRe/wiki/4---Getting-started-with-PLMScoRe)
 
 
 
