@@ -6,7 +6,9 @@ To run PLMScoRe you need to download and install:
 Once you have installed R (and possibly RStudio) you need to install PLMScoRe. 
 
 ####Fail-safe method
-There is an elegant method (see below) and one that (hopefully) works no matter what. 
+There is an elegant method (see below) and one that (hopefully) works no matter what:
+
+ 
 
 
 You will first need to install `githubinstall` to use it to subsequently install PLMScoRe. Open R/RStudio and type:
