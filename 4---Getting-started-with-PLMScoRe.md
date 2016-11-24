@@ -6,8 +6,7 @@ The first thing to do is to make the *PLMScoRe* package available in R. I assume
 ```{r, eval=FALSE}
 library(PLMScoRe)
 ```
-press enter and you should see something like this:
-TODO
+press enter.
 
 You are all set to start. Next in R type:
 ```{r, eval=FALSE}
