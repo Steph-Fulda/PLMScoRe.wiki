@@ -3,7 +3,13 @@ To run PLMScoRe you need to download and install:
 * [R](https://cran.r-project.org/): R is a free software environment for statistical computing and graphics. It compiles and runs on a wide variety of UNIX platforms, Windows and MacOS.  
 * you may want to add [RStudio](https://www.rstudio.com/products/rstudio/) to that, which is an integrated development environment (IDE) for R. It includes a console, syntax-highlighting editor that supports direct code execution, as well as tools for plotting, history, debugging and workspace management.
 
-Once you have installed R (and possibly RStudio) you need to install PLMScoRe. You will first need to install `githubinstall` to use it to subsequently install PLMScoRe. Open R/RStudio and type:
+Once you have installed R (and possibly RStudio) you need to install PLMScoRe. 
+
+####Fail-safe method
+There is an elegant method (see below) and one that (hopefully) works no matter what. 
+
+
+You will first need to install `githubinstall` to use it to subsequently install PLMScoRe. Open R/RStudio and type:
 
 `install.packages("githubinstall")`
 
