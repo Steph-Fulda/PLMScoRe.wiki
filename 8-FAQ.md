@@ -1,6 +1,7 @@
 * Is this program free?
 * I want to use PLMScore for a research project, how can I cite it?
 * I found a bug, what should I do?
+* What can go wrong?
 * I cannot get PLMScore to work, what could be possible reasons?
 * I do not have REMLogic, can I use the program anyway?
 * How can I get information XYZ that is not part of the standard output?
