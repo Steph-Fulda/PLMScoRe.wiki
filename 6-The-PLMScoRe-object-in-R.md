@@ -10,7 +10,7 @@ Being already in R, you have all the functionality of R available to you. So far
 * [**pprint()**](#a5): will extract specific statistical indices from the _Stats_ table, which may be useful for batch processing.
 
 ###<a name="a1"></a>REMLogic specifications (RLs)  
-If you have run the program, you have already seen large parts of the RLs objects. In particular, at the end of the interactive input phase, this information had been printed to the console and you have been asked whether you want to change or save it. The complete RLs object this structure:
+If you have run the program, you have already seen large parts of the RLs object. In particular, at the end of the interactive input phase, this information had been printed to the console and you have been asked whether you want to change or save it. The complete RLs object this structure:
 * **Global:**  
     * **Legs:**  
         * Leg leg channel name: _name of the leg channel_  
