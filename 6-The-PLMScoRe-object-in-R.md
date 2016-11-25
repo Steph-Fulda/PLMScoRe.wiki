@@ -10,7 +10,52 @@ Being already in R, you have all the functionality of R available to you. So far
 * [**pprint()**](#a5): will extract specific statistical indices from the _Stats_ table, which may be useful for batch processing.
 
 ###<a name="a1"></a>REMLogic specifications (RLs)  
-If you have run the program, you have already seen large parts of the RLs objects. In particular, at the end of the interactive input phase, this information had been printed to the console and you have been asked whether you want to change or save it. 
+If you have run the program, you have already seen large parts of the RLs objects. In particular, at the end of the interactive input phase, this information had been printed to the console and you have been asked whether you want to change or save it. The complete RLs object this structure:
+* **Global:**  
+    * **Legs:**  
+        * Leg leg channel name: _name of the leg channel_  
+        * Right leg channel name: _name of the leg channel_  
+        * Left leg LM event names: _vector of event names_  
+        * Right leg LM event names: _vector of event names_  
+    * **Sleep:**  
+        * Sleep scored: _1 = yes, 0/NA=no_  
+        * Wake annotation name(s): _vector of event names_  
+        * N1 annotation name(s): _vector of event names_  
+        * N2 annotation name(s): _vector of event names_  
+        * N3 annotation name(s): _vector of event names_  
+        * REM annotation name(s): _vector of event names_  
+    * **Arousal**:  
+        * Arousal scored: _1 = yes, 0/NA=no_
+        * Arousal event name(s):_vector of event names_  
+    * **Respiration**:  
+        * Respiratory events scored: _1 = yes, 0/NA=no_
+        * Respiratory event name(s):_vector of event names_  
+    * **Start/Stop events:**  
+        * Start/Stop events present: _1 = yes, 0/NA=no_  
+        * Start/Lights off event name:_vector of event names_
+        * Stop/Lights on event name:_vector of event names_  
+    * **REMLogic text file specifications:**  
+        * Time format: _string of time format specification_    
+        * Number of columns: _number_   
+        * Start time column number: _number_  
+        * Event column number: _number_  
+        * Duration column number: _number_  
+        * Channel location column number: _number_  
+        * Sleep stage column number (if present): _number or NA_  
+    * **Annotations:**  
+        * All annotations: _vector of event names_   
+        * Scored annotations: _vector of event names_   
+        * Scored left leg annotations:_vector of event names_   
+        * Scored right leg annotations: _vector of event names_   
+* **Local:**  
+    * REMLogic event txt file: _file path and name of file_  
+    * PLMS scoring rules: _WASM 2016 (standard)_   
+    * Respiratory event related LM: _1= -2 to 10.25s, 2 = -0.5 to 0.5 s_   
+    * Output option(s): _vector of one or more from: screen, csv, pdf_    
+    * Start: _start time_    
+    * Stop: _stop time_  
+
+
 
 
 ###<a name="a2"></a>Data
