@@ -1,6 +1,6 @@
 ###Welcome to the PLMScoRe wiki!
 
-This Wiki explains how to install, use, and customize **PLMScoRe** to derive the correct LM and PLM indices (and more) in accordance with the new WASM 2016 rules.
+This Wiki explains how to install, use, and customize **PLMScoRe** to derive the correct LM and PLM indices (and more) in accordance with the new WASM 2016 rules. So far, only REMLogic event txt files are supported as input, but this is expected to change in the future.
 
 * If you are not already an R/RStudio user, check out the [prerequisites](https://github.com/Steph-Fulda/PLMScoRe/wiki/1---Prerequisites-and-installation) to know how to install R, RStudio, and PLMScoRe.  
 * For the WASM 2016 rules to be accurate, you will want to score **all** leg movements, sleep, arousals, and respiratory events as described [here](https://github.com/Steph-Fulda/PLMScoRe/wiki/2---Scoring-of-REMLogic-recordings).  
