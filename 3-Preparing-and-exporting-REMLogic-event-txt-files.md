@@ -35,7 +35,7 @@ This is the first part, it gives the recording details and then a long list of a
 
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_6a.jpg)
 
-or if you exported only the 4 mandatory columns:
+or if you exported only the mandatory columns:
 
 ![](https://github.com/Steph-Fulda/PLMScoRe/blob/master/img/RL_out_6b.jpg)
 
