@@ -15,7 +15,7 @@ There is an elegant method (see below) and one that (hopefully) works no matter 
 `library(PLMScoRe)`  
 
 ####Elegant method
-In R/RStudio make sure you have installed and loaded `devtools`. (if you want to know more about installing and loading, see [video](https://www.youtube.com/watch?v=u1r5XTqrCTQ)). Then:
+In R/RStudio make sure you have installed and loaded `devtools`. (if you want to know more about installing and loading, see [video](https://www.youtube.com/watch?v=u1r5XTqrCTQ), hint: `install.packages("devtools")` `load(devtools)`). Then:
 
 `install_github("Steph-Fulda/PLMScoRe")`  
 
