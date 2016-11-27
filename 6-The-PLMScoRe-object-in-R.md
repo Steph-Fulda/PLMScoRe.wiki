@@ -7,7 +7,8 @@ In this particular case, the object will have the name _plmresult_, but you coul
 * [**IMI**](#a4): Two vectors containing the intermovement intervals (IMI) of CLMS and CLMSnr. These are used to produce the IMI plots and are added here, in case you would want to change or customize these plots or compute further (group) statistics.  
 
 Being already in R, you have all the functionality of R available to you. So far, there is only one added method that is specifically dedicated to PLMScoRe:  
-* [**pprint()**](#a5): will extract specific statistical indices from the _Stats_ table, which may be useful for batch processing.
+* [**pprint()**](#a5): will extract specific statistical indices from the _Stats_ table, which may be useful for batch processing.  
+* For the R novice, there is a [short introduction](#a6) on manipulating and assessing R objects.  
 
 ###<a name="a1"></a>REMLogic specifications (RLs)  
 If you have run the program, you have already seen large parts of the RLs object. In particular, at the end of the interactive input phase, this information had been printed to the console and you have been asked whether you want to change or save it. The complete RLs object this structure:
@@ -55,17 +56,18 @@ If you have run the program, you have already seen large parts of the RLs object
     * Start: _start time_    
     * Stop: _stop time_  
 
-
-
-
 ###<a name="a2"></a>Data
-
+The second element of the PLMScoRe object is the data table. 
+..more coming soon
 
 ###<a name="a3"></a>Statistics (Stats)
-
+..coming soon
 
 ###<a name="a4"></a>Intermovement intervals (IMI)
-
+..coming soon
 
 ###<a name="a5"></a>pprint()
+..coming soon
 
+###<a name="a6"></a>Assessing R objects
+..coming soon
