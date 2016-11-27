@@ -9,6 +9,7 @@
 * What about other PLMS scoring rules (WASM/IRLSSG 2006, AASM 2016 etc.)?
 * How do I know that updates are available for PLMScoRe?
 
+..coming soon
 
 
 
@@ -28,5 +29,3 @@
 
 
 
-
-<a name="abcd"></a>License
