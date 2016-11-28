@@ -88,8 +88,11 @@ In addition, there are two further variables `T` (class of event) and `T2` (even
     * `T2` = 51, 52 as start/lights off and stop/lights on events.
 
 ###<a name="a3"></a>Statistics (Stats)
-..coming soon
-
+The third element of the PLMScoRe object is a table with all numerical results as described in the [previous section](https://github.com/Steph-Fulda/PLMScoRe/wiki/5---PLMScoRe-results-and-output). This table has 10 variables and currently 318 rows. The variables are:
+* **`LMtype`:** The type event for which the statistic is computed. 
+318  10
+ [1] "LMtype"    "Statistic" "TIB"       "TST"       "Wake"     
+ [6] "N1"        "N2"        "N3"        "REM"       "NREM"    
 ###<a name="a4"></a>Intermovement intervals (IMI)
 ..coming soon
 
