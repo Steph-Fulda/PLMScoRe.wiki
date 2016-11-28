@@ -57,8 +57,35 @@ If you have run the program, you have already seen large parts of the RLs object
     * Stop: _stop time_  
 
 ###<a name="a2"></a>Data
-The second element of the PLMScoRe object is the data table. 
-..more coming soon
+The second element of the PLMScoRe object is the data table. This data table contains the information of the original REMLogic event txt file plus additional variables, created by PLMScoRe. The names of the variables are:  
+* `V1`, `V2`, `V3`, `V4`, `V6`: These are the original REMLogic event txt file variables sleep stage, position, start time, event, and channel, respectively, for a file with 6 columns. If your event file only contain 4 column you will only have channels `V1`, `V2`, `V4`.  
+* **`Dur`:** Duration of event in decimal seconds. This variable has been taken from the event txt file (as V5/V3), but renamed by the program. The duration is taken directly from the txt file or computed in the case of bilateral LM.  
+* **`Time`:** Start times as given in the original event txt file but formatted in a way that R can read it more easily.  
+* **`Onset`:** Time of onset of event expressed as decimal seconds from the start of the recording (this makes computations in R much easier).  
+* **`Offset`:** End of the event in decimal seconds from the start of the recording. Derived by adding `Dur` to the `Onset`.  
+* **`nonCLM`:** binary variable with 1 = nonCLM, 0 = CLM, NA = no LM.  
+* **`NoBil`:** numeric variable, number of LM in bilateral LM: 0 = monolateral LM, > 1 = number in bilateral LM, NA = no LM.    
+* **`rLM`:** binary variable. For LM: 1 = LM is respiratory event associated, 0 = non respiratory event associated. For respiratory events: 1 = has one or more CLM associated, NA = has no CLM associated. For all other events NA. The identification of respiratory event associations depend on the chosen definition (as asked for during the interactive phase).  
+* **`PLM`:** binary variable with 1 = PLM, 0 = non PLM, NA = no LM, considering all LM.  
+* **`PLMnr`:** binary variable with 1 = PLM, 0 = non PLM, NA = no LM, considering LM not associated to respiratory events.  
+* **`PLM_no`/`PLMnr_no`:** numeric variable, number of CLM in PLM/PLMnr series (1,2,3,...) or NA if not in PLM/PLMnr series or not LM.  
+* **`PLM_Sno`/`PLMnr_Sno`:** numeric variable, number of PLM/PLMnr series or NA if not in PLM/PLMnr series or not LM. 
+* **`PLM_l`/`PLMnr_l`:** numeric variable, length of current PLM/PLMnr series (number of single PLM in series) or NA if not in PLM/PLMnr series or not LM.  
+* **`IMI`/`IMInr`:** Intermovement interval in seconds, interval between the onset of the CLM and the onset of the previous CLM. As per WASM 2016 specification, no IMI is computed in the case that a nonCLM is between two CLM.  
+* **`AR`:** binary variable with 1 = LM associated with arousal, 0 = all other events.     
+* **`Stage`:** Sleep stage at the onset of the event (0, 1, 2, 3, 4 denote wake, N1, N2, N3, REM, respectively).  
+
+In addition, there are two further variables `T` (class of event) and `T2` (event) that are created internally to re-code all event in a standardized way:  
+* **`T` = 1, sleep:**
+    * `T2` = 0,1,2,3,4 as wake, N1, N2, N3, REM
+* **`T` = 2, leg movements:**
+    * `T2` = 10, 11, 12 as left, right, bilateral LM  
+* **`T` = 3, respiratory events:**    
+    * `T2` = 20 as respiratory event  
+* **`T` = 4, arousal events:**  
+    * `T2` = 30 as arousal event. 
+* **`T` = 5, start/stop or lights off/lights on events:**
+    * `T2` = 51, 52 as start/lights off and stop/lights on events.
 
 ###<a name="a3"></a>Statistics (Stats)
 ..coming soon
