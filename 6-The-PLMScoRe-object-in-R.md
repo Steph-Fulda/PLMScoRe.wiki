@@ -96,10 +96,88 @@ The third element of the PLMScoRe object is a table with all numerical results a
 As described below the [pprint()](#a5) function can be used to extract one or more values from this table.  
 
 ###<a name="a4"></a>Intermovement intervals (IMI)
-..coming soon
+The fourth and last element of the PLMScoRe object are the vectors of intermovement intervals of all candidate leg movements (CLM) during sleep (IMI) or all CLMSnr (IMInr), i.e. CLM during sleep that are not associated to respiratory events. As specified in the WASM 2016 rules, no IMI is computed if there is one or more nonCLM between two CLM.   
+This IMI are used to generate the IMI plots given in the screen and pdf output. They are included here, in case you would like to customize the IMI plots or generate group statistics. If you are not familiar with R, see [below](#a6) to find out how to assess these IMI vectors.  
 
 ###<a name="a5"></a>pprint()
-..coming soon
+As described above, part of the PLMScoRe object and the csv output is a large table with all summary statistics that have been generated. The `pprint()` function is a convenient way to select and return one or more of these statistics. The `pprint()` function accepts four inputs:  
+* statt: the name of the table of LM statistics generate by `StartPLMScoRe`
+* sel: a vector of selection criteria as described below
+* table: 1 = returns a table with column names (default), 0 = returns only the numeric values
+* pretty: 1 = rounds all numbers to two decimal points (default), 0 = numbers are not rounded  
+
+The only mandatory input is _statt_, the LM statistic table. If `sel` is not specified, the function returns all indices. If `table` is not specified, a table with column names will be returned and if `pretty` is not specified, all numbers will be round to 2 decimal points.  
+Let's say you started with  
+`myplm<-StartPLMScoRe()`  
+then after the function has run, `myplm` will be PLMScoRe object that contains the LM statistic table, which you can extract into a new object (let's say you want to call it _mystats_) with  
+`mystats<-myplm$Stats`  
+As described [above](#a3) this statistic table includes the variables `LMType`, `Statistic`, and the sleep/wake stage `TIB`, `TST`, `Wake`, `N1`, `N2`, `N3`, `REM`, and `NREM`. You can extract single or multiple statistics by specifying in the selection criteria what you want to select. This can be one or more entries in the above entries on LMType, Statistic, and sleep/wake stages. If you do not specify all three the function will a return all available information that is found. For example:  
+
+     pprint(mystats, sel=c("PLM"))  
+     
+      LMtype      Statistic    TIB    TST  Wake    N1    N2     N3  REM   NREM  
+     1    PLM       no./hour  29.43  29.61 26.59 24.52 12.35  62.86 0.88  35.74  
+     2    PLM         number 202.00 191.00 11.00 19.00 28.00 143.00 1.00 190.00  
+     3    PLM duration; mean   2.87   2.79  4.34  2.30  2.33   2.95 2.11   2.79  
+     4    PLM   duration; SD   1.29   1.10  2.77  1.58  0.88   1.03   NA   1.11  
+     5    PLM  duration; min   0.52   0.52  1.04  0.52  0.61   1.35 2.11   0.52  
+     6    PLM  duration; max   9.52   9.52  9.03  5.81  4.14   9.52 2.11   9.52    
+
+ Will return all statistics in all sleep/stages for PLM. Selection criteria can be combined as wanted:
+
+    # PLM statistics during TST  
+    pprint(mystats, sel=c("PLM", "TST"))  
+
+      LMtype      Statistic    TST    
+    1    PLM       no./hour  29.61
+    2    PLM         number 191.00
+    3    PLM duration; mean   2.79
+    4    PLM   duration; SD   1.10
+    5    PLM  duration; min   0.52
+    6    PLM  duration; max   9.52    
+
+    # All PLM/PLMnr and CLM/CLMnr indices during REM  
+    pprint(mystats, sel=c("PLM", "PLMnr", "CLM", "CLMnr", "no./hour", "REM"))  
+
+      LMtype Statistic   REM
+    1    CLM  no./hour 16.76
+    2  CLMnr  no./hour 15.88
+    3    PLM  no./hour  0.88
+    4  PLMnr  no./hour  0.88  
+
+There are two further specifications that can be made. Per default `pretty = 1` which means that numeric output is rounded. If you do not want this, you can specify `pretty = 0`. For comparison:  
+  
+    pprint(mystats, sel=c("CLM"))  
+  
+      LMtype      Statistic    TIB    TST  Wake    N1    N2     N3   REM   NREM  
+    1    CLM       no./hour  43.71  40.78 89.43 51.61 26.03  63.74 16.76  45.89  
+    2    CLM         number 300.00 263.00 37.00 40.00 59.00 145.00 19.00 244.00  
+    3    CLM duration; mean   2.89   2.73  4.02  2.51  2.42   2.95  2.43   2.75  
+    4    CLM   duration; SD   1.70   1.43  2.75  1.87  1.39   1.03  2.55   1.31  
+    5    CLM  duration; min   0.50   0.50  0.53  0.50  0.51   1.35  0.52   0.50  
+    6    CLM  duration; max  11.94  11.30 11.94  6.51  6.92   9.52 11.30   9.52    
+  
+    pprint(mystats, sel=c("CLM"), pretty=0)  
+  
+      LMtype      Statistic        TIB        TST      Wake        N1        N2         N3       REM       NREM
+    1    CLM       no./hour  43.708009  40.775194 89.430164 51.612903 26.029412  63.736264 16.764706  45.893417  
+    2    CLM         number 300.000000 263.000000 37.000000 40.000000 59.000000 145.000000 19.000000 244.000000  
+    3    CLM duration; mean   2.886219   2.726920  4.018534  2.514586  2.420760   2.949444  2.426432   2.750318  
+    4    CLM   duration; SD   1.697243   1.427958  2.753592  1.872345  1.392534   1.025569  2.553381   1.306883  
+    5    CLM  duration; min   0.500000   0.500000  0.530000  0.500000  0.510000   1.350000  0.520000   0.500000  
+    6    CLM  duration; max  11.935331  11.297393 11.935331  6.509261  6.917783   9.520000 11.297393   9.520000  
+
+Finally, the standard output will contain the column names and also print the variables `LMtype` and `Statistic`. If you want to suppress that, you can specify `table = 0`. This canbe useful in the case of [batch processing](https://github.com/Steph-Fulda/PLMScoRe/wiki/7---Batch-processing-with-PLMScoRe).  
+  
+      pprint(mystats, sel=c("PLM", "TST", "no./hour"))
+
+      LMtype Statistic   TST
+    1    PLM  no./hour 29.61
+
+     pprint(mystats, sel=c("PLM", "TST", "no./hour"), table=0)  
+
+    [1] 29.61  
+
 
 ###<a name="a6"></a>Assessing R objects
 ..coming soon
