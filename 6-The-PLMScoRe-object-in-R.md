@@ -180,4 +180,7 @@ Finally, the standard output will contain the column names and also print the va
 
 
 ###<a name="a6"></a>Assessing R objects
-..coming soon
+If this is your first time using **R**, here are some pointers to get you started. I will assume that you start at zero.
+<more coming soon>
+
+There are also very many free, accessible and very gentle introduction to R ([see here](https://cran.r-project.org/other-docs.html)). 
