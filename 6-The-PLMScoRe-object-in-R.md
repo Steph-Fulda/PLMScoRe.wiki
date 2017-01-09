@@ -113,7 +113,7 @@ then after the function has run, `myplm` will be PLMScoRe object that contains t
 `mystats<-myplm$Stats`  
 As described [above](#a3) this statistic table includes the variables `LMType`, `Statistic`, and the sleep/wake stage `TIB`, `TST`, `Wake`, `N1`, `N2`, `N3`, `REM`, and `NREM`. You can extract single or multiple statistics by specifying in the selection criteria what you want to select. This can be one or more entries in the above entries on LMType, Statistic, and sleep/wake stages. If you do not specify all three the function will a return all available information that is found. For example:  
 
-     pprint(mystats, sel=c("PLM"))  
+     > pprint(mystats, sel=c("PLM"))  
      
       LMtype      Statistic    TIB    TST  Wake    N1    N2     N3  REM   NREM  
      1    PLM       no./hour  29.43  29.61 26.59 24.52 12.35  62.86 0.88  35.74  
@@ -126,7 +126,7 @@ As described [above](#a3) this statistic table includes the variables `LMType`, 
  Will return all statistics in all sleep/stages for PLM. Selection criteria can be combined as wanted:
 
     # PLM statistics during TST  
-    pprint(mystats, sel=c("PLM", "TST"))  
+    > pprint(mystats, sel=c("PLM", "TST"))  
 
       LMtype      Statistic    TST    
     1    PLM       no./hour  29.61
@@ -137,7 +137,7 @@ As described [above](#a3) this statistic table includes the variables `LMType`, 
     6    PLM  duration; max   9.52    
 
     # All PLM/PLMnr and CLM/CLMnr indices during REM  
-    pprint(mystats, sel=c("PLM", "PLMnr", "CLM", "CLMnr", "no./hour", "REM"))  
+    > pprint(mystats, sel=c("PLM", "PLMnr", "CLM", "CLMnr", "no./hour", "REM"))  
 
       LMtype Statistic   REM
     1    CLM  no./hour 16.76
@@ -147,7 +147,7 @@ As described [above](#a3) this statistic table includes the variables `LMType`, 
 
 There are two further specifications that can be made. Per default `pretty = 1` which means that numeric output is rounded. If you do not want this, you can specify `pretty = 0`. For comparison:  
   
-    pprint(mystats, sel=c("CLM"))  
+    > pprint(mystats, sel=c("CLM"))  
   
       LMtype      Statistic    TIB    TST  Wake    N1    N2     N3   REM   NREM  
     1    CLM       no./hour  43.71  40.78 89.43 51.61 26.03  63.74 16.76  45.89  
@@ -157,7 +157,7 @@ There are two further specifications that can be made. Per default `pretty = 1` 
     5    CLM  duration; min   0.50   0.50  0.53  0.50  0.51   1.35  0.52   0.50  
     6    CLM  duration; max  11.94  11.30 11.94  6.51  6.92   9.52 11.30   9.52    
   
-    pprint(mystats, sel=c("CLM"), pretty=0)  
+    > pprint(mystats, sel=c("CLM"), pretty=0)  
   
       LMtype      Statistic        TIB        TST      Wake        N1        N2         N3       REM       NREM
     1    CLM       no./hour  43.708009  40.775194 89.430164 51.612903 26.029412  63.736264 16.764706  45.893417  
@@ -169,18 +169,112 @@ There are two further specifications that can be made. Per default `pretty = 1` 
 
 Finally, the standard output will contain the column names and also print the variables `LMtype` and `Statistic`. If you want to suppress that, you can specify `table = 0`. This canbe useful in the case of [batch processing](https://github.com/Steph-Fulda/PLMScoRe/wiki/7---Batch-processing-with-PLMScoRe).  
   
-      pprint(mystats, sel=c("PLM", "TST", "no./hour"))
+    >  pprint(mystats, sel=c("PLM", "TST", "no./hour"))
 
       LMtype Statistic   TST
     1    PLM  no./hour 29.61
 
-     pprint(mystats, sel=c("PLM", "TST", "no./hour"), table=0)  
+    >  pprint(mystats, sel=c("PLM", "TST", "no./hour"), table=0)  
 
     [1] 29.61  
 
 
 ###<a name="a6"></a>Assessing R objects
-If this is your first time using **R**, here are some pointers to get you started. I will assume that you start at zero.
+If this is your first time using **R**, here are some pointers to get you started. I will assume that you start at zero. In my experience, 80% of all first time errors are due to simple typos. My first advice is therefore to work with scripts instead of using the command line. You open a new script by choosing `File -> New File -> R script` from the menu at the top of the R window. You can then type your commands into this script (or copy and paste them from this or other documents) and execute it in R by positioning your cursor somewhere in the line and pressing `Strg+R`. This will paste the respective line to the command window and execute it. An additional benefit is that you can save that script for later use. Often it is easier and faster to modify an existing script than to write a new one. If you want to commend your script use the `#` sign before the comment. Everything after the `#` in the same line will be pasted to the console but not executed.  
+In R, objects have the name that you give them and you can name everything you want. You assign something to a named object with the `<-` sign. For example:  
+
+     # Assign numerical values to x and y  
+     > x <- 2  
+     > y <- 3  
+     # Show the values of x and y  
+     > x  
+     [1] 2  
+     > y  
+     [1] 3  
+     # You can now do other stuff with your names objects
+     > x + y  
+     [1] 5  
+     > z <- x + y  
+     > z  
+     [1] 5  
+
+There are many different objects but the most used are vectors, matrices, and lists (see [here](http://www.statmethods.net/input/datatypes.html) for an introduction). A vector is a string of elements such as 1,2,3. All elements of the vector are of the same type, so it can be a vector of numbers or a vector of names. If the elements are both numbers and names, R will treat also the numbers as names. Elements of a vector are concatenated or combined by the function `c()`.  
+
+    > v1 <- c(1,2,3)  
+    > v2 <- c(1, 100, 9)  
+    > v3 <- c("a", "b", "c")  
+    > v4 <- c(v1, v2)  
+
+Elements of a vector are extracted with the square brackets `[ ]`. If you have a vector v1 of length 10, the 5th element will be assessed with `v1[5]`, multiple elements can be assessed with `v1[1:3]` or `v1[c(1,3,7)]`.  
+
+    > v1 <- c(1:20)   
+    > v1[6]  
+    [1] 6  
+    > v1[18:19]  
+    [1] 18 19  
+    > v1[c(1, 6, 14)  
+    [1] 1  6  14  
+    > v1[15:10]  
+    [1] 15  14  13  12  11  10  
+    > v1[c(1:3, 6, 11:10)]  
+    [1] 1  2  3  6  11  10  
+
+A matrix is a rectangular table with a number of rows and columns. A data frame is a matrix where the columns (and possible rows) have additional attributes such as column or variable names. Also a matrix can have only one data type (numeric, string) while a data frame can contain both numeric and character variables.  
+> The concept of a matrix is one of the fundamental differences between **R** and **matlab**!  
+
+    # Generate a matrix  
+    > m1 <- matrix(NA, 4, 2)  # generates a 4 (rows) x 2 (columns) matrix filled with "NA"
+    > m2 <- matrix(c(1:4), 2, 2)  # generates a 2 x 2 matrix with the numbers 1 to 4  
+
+    # Assessing matrix elements
+    > m1[1,1]          # extracts the first element of the first column
+    > m1[1,2]          # first element of the second column
+    > m1[2,2]          # second element of the second column  
+    > m1[1,]           # the first row
+    > m1[,1]           # the first column  
+
+In a data frame which is also a rectangular table, the single elements can be assessed the same way. In addition, since data frames have variable names there are additional ways:  
+
+    # Let's suppose we have a 4 x 2 data frame (d) with the variable (column names) var1 and var 2
+    # show the variable names  
+    > names(d)  
+    [1] var1  var2  
+    # Assessing elements
+    > d$var1            # all values of variable 1
+    > d$var1[2]          # the second element of variable 1
+
+Finally, lists can have any structure including sub-lists, which makes them very flexible. Elements of a list can or cannot be named.  
+
+    # Generate a list
+    l1 <- list(a=c(1:10), b=c("a", "b"))  
+    l2 <- list(d=c("z", 4), l1)  
+    # Assessing elements of lists  
+    # Elements can be assessed by name or position (with [[ ]])  
+    > l2[[1]]  
+    [1] "z" "4"  
+    > l2$d  
+    [1] "z" "4"  
+    # Elements of a list within a list  
+    > l2[[2]]  
+    $a
+      [1]  1  2  3  4  5  6  7  8  9 10
+    $b
+      [1] "a" "b"
+    > l2[[2]]$a  
+     [1]  1  2  3  4  5  6  7  8  9 10
+    > l2[[2]]$a[1]  
+    [1] 1  
+    > l2[[2]][[1]][1]
+    [1] 1  
+
+How can this help when you work with **PLMScoRe**?.
+> 
+ 
+
+ 
+    
+   
+ 
 <more coming soon>
 
 There are also very many free, accessible and very gentle introduction to R ([see here](https://cran.r-project.org/other-docs.html)). 
