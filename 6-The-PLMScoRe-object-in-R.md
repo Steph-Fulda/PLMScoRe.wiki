@@ -91,7 +91,7 @@ In addition, there are two further variables `T` (class of event) and `T2` (even
 The third element of the PLMScoRe object is a table with all numerical results as described in the [previous section](https://github.com/Steph-Fulda/PLMScoRe/wiki/5---PLMScoRe-results-and-output). This table has 10 variables and currently 318 rows. The variables are:
 * **`LMtype`:** The type event for which the statistic is computed. These include the different types of LM, IMI, and information about sleep/wake periods, respiratory events and arousals (for a full description see [previous section](https://github.com/Steph-Fulda/PLMScoRe/wiki/5---PLMScoRe-results-and-output).  
 * **`Statistic`:** The type of statistic that has been computed and which includes any of the following: number, no./hour, duration mean, SD, minimum, and maximum for LM; number, mean and SD for IMI; number and no./hour for arousals; number, no./hour, and %RLM for respiratory events.
-* `TIB`, `TST`, `Wake`, `N1`, `N2`, `N3`, `REM`, `NREM`:** These 8 variables contain the respective statistic for the respective outcome.  
+* **`TIB`, `TST`, `Wake`, `N1`, `N2`, `N3`, `REM`, `NREM`:** These 8 variables contain the respective statistic for the respective outcome.  
 
 As described below the [pprint()](#a5) function can be used to extract one or more values from this table.  
 
