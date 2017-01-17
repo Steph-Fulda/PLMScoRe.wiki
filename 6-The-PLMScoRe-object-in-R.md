@@ -267,8 +267,66 @@ Finally, lists can have any structure including sub-lists, which makes them very
     > l2[[2]][[1]][1]
     [1] 1  
 
-How can this help when you work with **PLMScoRe**?.
-> 
+How can this help when you work with **PLMScoRe**? First, you can extract and view specific results or parameters. Second, you can also change these directly and third, you can manipulate and process data generated with PLMScoRe for your specific purposes. Let's start with extracting and viewing results or parameters. Remember that you assigned the PLMScoRe objects to a named object at the beginning ('plmresult<-startPLMScoRe()'). 
+
+    #The resulting object "plmresult" is a list with 4 elements 
+    > mode(plmresult)
+    [1] "list"
+    > length(plmresult)
+    [1] 4 
+    > names(plmresult)  
+    [1] "RLs"   "Data"  "Stats" "IMI"  
+
+    #The first element RLs (the REMLogic specifications) is in itself a named list
+    > mode(plmresult$RLs)
+    [1] "list"
+    > length(plmresult$RLs)
+    [1] 2
+    > names(plmresult$RLs)
+    [1] "Global" "Local" 
+
+    #Each of these (Global/Local) is again a list  
+    > mode(plmresult$RLs$Global)
+    [1] "list"
+    > length(plmresult$RLs$Global)
+    [1] 7
+    > names(plmresult$RLs$Global)
+    [1] "Legs"                              "Sleep"                            
+    [3] "Arousal"                           "Respiration"                      
+    [5] "Start/Stop events"                 "REMLogic text file specifications"
+    [7] "Annotations"      
+
+    #Some more nested levels further, we finally see a basic entry
+    > plmresult$RLs$Global$Legs$`Left leg channel name`
+    [1] "EMG.Tibialis-Leg.Left"
+
+    #You can access this entry by name (as above) or by position within the object
+    > plmresult[[1]][[1]][[1]][[1]]
+    [1] "EMG.Tibialis-Leg.Left"  
+
+Often it is easier and less error prone to access entries by their position rather than by name. The RLs object also contains two tables, one for the extracted indices and statistical descriptors, one for the data.
+
+    #The statistics table is the third element
+    > names(plmresult)  
+    [1] "RLs"   "Data"  "Stats" "IMI" 
+
+    #The size of the table can be queried with
+    > dim(plmresult$Stats)
+    [1] 318  10
+    #which is the number of rows (318) and the number of variables/columns (10)
+
+    #Because it  is a table, to show it use:
+    > View(plmresult$Stats)
+    #This will open a new window showing you the complete table with the possibility to scroll through the data
+    #This also works for the other table, the data
+    > View(plmresult$Data)
+
+    #It won't work well for objects that are not tables, for example the IMI vector
+    > View(plmresult$IMI$IMInr)
+    #try it and be disappointed...  
+
+Since you can access/select specific elements, you can also change them. While it makes little sense to change the results and the data, you might want change selected elements of the RL specifications, especially if you want to do batch processing and there are important differences between data sets. 
+
  
 
  
