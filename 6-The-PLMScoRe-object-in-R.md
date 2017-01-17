@@ -325,14 +325,43 @@ Often it is easier and less error prone to access entries by their position rath
     > View(plmresult$IMI$IMInr)
     #try it and be disappointed...  
 
-Since you can access/select specific elements, you can also change them. While it makes little sense to change the results and the data, you might want change selected elements of the RL specifications, especially if you want to do batch processing and there are important differences between data sets. 
+Since you can access/select specific elements, you can also change them. While it makes little sense to change the results and the data, you might want change selected elements of the RL specifications, especially if you want to do [batch processing](https://github.com/Steph-Fulda/PLMScoRe/wiki/7---Batch-processing-with-PLMScoRe) and there are important differences between data sets.  
 
- 
+    #Let's say you want to change the names of the left leg channel
+    > plmresult[[1]][[1]][[1]][[1]]
+    [1] "EMG.Tibialis-Leg.Left"  
+    #For some of the records the channel names was "ANT1-ANT2-L"
+    > plmresult[[1]][[1]][[1]][[1]]<-c("ANT1-ANT2-L")
+    > plmresult[[1]][[1]][[1]][[1]]
+    [1] "ANT1-ANT2-L"  
 
- 
-    
-   
- 
-<more coming soon>
+    #Let's say you want to add another arousal annotation
+    > plmresult$RLs$Global$Arousal$`Arousal event names`
+     [1] "AROUSAL"          "AROUSAL-APNEA"    "AROUSAL-DESAT"    "AROUSAL-HYPOPNEA" "AROUSAL-LM"      
+     [6] "AROUSAL-PLM"      "AROUSAL-RERA"     "AROUSAL-RESP"     "AROUSAL-SNORE"     
+    #The same result would be achieved with plmresult[[1]][[1]][[3]][[2]]
+    #You want to add the annotation "AROUSAL-SPONT"
+    > plmresult[[1]][[1]][[3]][[2]]<-c(plmresult[[1]][[1]][[3]][[2]], "AROUSAL-SPONT")
+    > plmresult[[1]][[1]][[3]][[2]]
+     [1] "AROUSAL"          "AROUSAL-APNEA"    "AROUSAL-DESAT"    "AROUSAL-HYPOPNEA" "AROUSAL-LM"      
+     [6] "AROUSAL-PLM"      "AROUSAL-RERA"     "AROUSAL-RESP"     "AROUSAL-SNORE"    "AROUSAL-SPONT"  
 
-There are also very many free, accessible and very gentle introduction to R ([see here](https://cran.r-project.org/other-docs.html)). 
+Finally, you may want to manipulate or process the results of PLMScoRe. For example, you do not like the plot of the IMI distribution and want to create one of your own. Or, you want to generate an across subjects averaged IMI distribution for a publication.  
+
+    #There are two vectors with the sequence of all IMIs between CLMS during sleep  
+    > names(plmresult$IMI)
+    [1] "IMInr" "IMI"   
+    #"IMI" are all CLMS, "IMInr" are only CLMSnr, i.e. not respiratory event related
+    #You plot a histogram with:
+    > hist(plmresult$IMI$IMI)  
+    #which looks terrible
+    #BTW, if you do not want to type so much, you can also first extract the object and than use that single object
+    > IMI<-plmresult$IMI$IMI
+    > hist(IMI)
+    #still, looks terrible
+    #let's restrict it to the 1-90s range with each bin being 2 s and while we are at at, make it blue
+    > hist(IMI[IMI<=90], breaks=seq(0,90,2), col="blue")
+    #Better, but I am sure you can improve on that!!  
+
+See [here](https://www.r-bloggers.com/basics-of-histograms/), for basic help on histograms.
+If you want to go further, there are also very many free, accessible and very gentle introductions to R ([see here](https://cran.r-project.org/other-docs.html)). 
