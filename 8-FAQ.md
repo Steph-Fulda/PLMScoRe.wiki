@@ -28,7 +28,7 @@ It is therefore a good idea, to check the output of all recordings for suspiciou
 
 <a name="wcpgw"></a>What could possibly go wrong?
 WCPGW Batch processing
-<a name="wcpgw_bp_1></a>Changing file specifications
+<a name="wcpgw_bp_1"></a>Changing file specifications
 
 
 
