@@ -11,9 +11,7 @@
 
 ..coming soon
 
-## <a name="wcpgw"></a>What could possibly go wrong?
-###WCPGW Batch processing
-###<a name="wcpgw_bp_1></a>Changing file specifications
+
 
 When processing a large number of files in one go, it is important to be sure that the specifications are all the same. This means that:  
 * the leg channel names are exactly the same  
@@ -28,7 +26,9 @@ It is therefore a good idea, to check the output of all recordings for suspiciou
 
 
 
-
+<a name="wcpgw"></a>What could possibly go wrong?
+WCPGW Batch processing
+<a name="wcpgw_bp_1></a>Changing file specifications
 
 
 
