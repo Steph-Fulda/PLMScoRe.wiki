@@ -212,7 +212,7 @@ Elements of a vector are extracted with the square brackets `[ ]`. If you have a
     [1] 6  
     > v1[18:19]  
     [1] 18 19  
-    > v1[c(1, 6, 14)  
+    > v1[c(1, 6, 14)]  
     [1] 1  6  14  
     > v1[15:10]  
     [1] 15  14  13  12  11  10  
