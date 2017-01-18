@@ -65,10 +65,44 @@ If everything went ok, you should have seen the output tables on your R screen a
 In theory, it was useless to assign the PLMScoRe results to study_x_result within the loop, you could simply have written `StartPLMScoRe(RLs=Study_X_RLs, study_x_fn[i],silent=1)` in the loop and the result would have been the same. I left it there because it helps with debugging in case of errors, if the routine throws an error the first thing I do is just type 'i' and 'study_x_fn[i]' to know which files had problems, and next I inspect the last PLMScoRe object, which is then conveniently available in study_x_results.  
 
 ##<a name="a4"></a>Separately saving selected output in a single table
-The batch processing routine above will generate the selected output, which will be saved in separate files. Often it may be more efficient - if you are interested in only a few parameters - to save them directly in a single table. Here is how you can do that:
+The batch processing routine above will generate the selected output, which will be saved in separate files. Often it may be more efficient - if you are interested in only a few parameters - to save them directly in a single table. To do that we will make use of the [pprint()](https://github.com/Steph-Fulda/PLMScoRe/wiki/6-The-PLMScoRe-object-in-R#a5) method. Here is how you can do that:
 
     #In this example, you want to save the PLMS and the PLMSnr index of all processed files
     #First, set up an empty table
+    > study_x_table<-as.data.frame(                      #make the table a data frame
+                              matrix(                    #create the table
+                                     NA,                 #fill the table with NA
+                                     length(study_x_fn), #Number of rows
+                                      2))                #Number of columns
+    #Or in one line
+    > study_x_table<-as.data.frame(matrix(NA, length(study_x_fn), 2))
+
+    #Name the two variables
+    > names(study_x_table)<-c("PLMS", "PLMSnr")
+
+    #And this is what you created
+    > study_x_table
+       PLMS PLMSnr
+     1   NA     NA
+     2   NA     NA
+     3   NA     NA
+
+    #Integrate it into the batch processing
+
+    for (i in 1:length(study_x_fn)){
+      study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)
+      study_x_table[i,1]<-pprint(study_x_result$Stats, sel=c("PLM", "no./hour", "TST"), table=0, pretty=0)
+      study_x_table[i,2]<-pprint(study_x_result$Stats, sel=c("PLMnr", "no./hour", "TST"), table=0, pretty=0)
+      }
+
+    #And this is what you got:
+
+    > study_x_table
+          PLMS    PLMSnr
+    1 17.81726  4.720812
+    2 23.59281 11.137725
+    3 42.15422 31.138311   
+
 
 <a name="a5"></a>
 
