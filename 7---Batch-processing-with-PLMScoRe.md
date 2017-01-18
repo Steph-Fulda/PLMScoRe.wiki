@@ -153,7 +153,7 @@ For simplicity, let's say you have 10 files, 4 of which have the other leg label
     #At the end make sure the RLs file has the original label
     > Study_X_RLs[[1]][[1]][[1]]<-c("EMG.Tibialis-Leg.Left") 
 
-In the second case, you do not know which files have which label. In that case the way to go is to first run the PLMScoRe routine, check the resulting data table to see if the respective label was present and if not, rerun the routine with the other label. Remember, that in the RLs object it is recorded which column contains the channel information (in Study_X_RLs[[1]][[6]][[6]]).
+In the second case, you do not know which files have which label. In that case the way to go is to first run the PLMScoRe routine, check the resulting data table to see if the respective label was present and if not, rerun the routine with the other label. Remember, that in the RLs object it is recorded which column contains the channel information (in `Study_X_RLs[[1]][[6]][[6]]`).
 
     #Case 2: You do not know which files have which leg label
     #Only that it either "EMG.Tibialis-Leg.Left" or "LLeg1-LLeg2"
