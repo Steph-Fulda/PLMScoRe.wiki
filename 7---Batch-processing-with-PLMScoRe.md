@@ -15,7 +15,7 @@ For the reminder, unless otherwise specified, I will assume:
 * in this particular example, there are three txt files labeled *Study_X_S01.txt, Study_X_S02.txt,Study_X_S03.txt*. As you will see below, there is no specific naming convention necessary, it is only important that they are txt files and there should be no txt in the folder that is not a REMLogic file.  
 
 
-<a name="a1"></a>**Locating the REMLogic txt files**  
+##<a name="a1"></a>**Locating the REMLogic txt files**  
 The first step is to specify where the REMLogic txt files are located, so that the PLMScoRe program can cycle through them. This is achieved with the following line:  
 
     > study_x_fn<-list.files("D:/Study_X/", pattern=".txt", full.names=TRUE)  
@@ -29,17 +29,42 @@ In the above command, '"D:/Study_X/"' is the path to your folder, 'pattern=".txt
 
 Now 'study_x_fn' contains the location of all three files that are in you study folder.  
 
-<a name="a2"></a>**Load the RLs object**  
+##<a name="a2"></a>**Load the RLs object**  
 The next step is to load the adequate RLs object, the REMLogic specifications. You either create it first or if you have already created and saved one than you just load it.
-Case 1: You interactively create the RLs object by starting the PLMScoRe routine, as usual (e.g. 'plmresult<-startPLMScoRe'). When inputting the annotations make sure you choose all from the "all annotation" list. When asked by the program, save the RLs object, for example as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. At the moment your RLs object
+
+* Case 1: You interactively create the RLs object by starting the PLMScoRe routine, as usual (e.g. 'plmresult<-startPLMScoRe'). When inputting the annotations make sure you choose all from the "all annotation" list. When asked by the program, save the RLs object, for example as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. At the moment your RLs object is available in R as 'plmresult$RLs'. It is a good idea, to create a single object containing only the RLs object, otherwise there is the danger of overwriting the object, if you recycle the 'plmresult'. To do this type 'Study_X_RLs<-plmresult$RLs' and from then on the RLs object will be available in R (in the current session) as 'Study_X_RLs'.  
+* Case 2: You already created an adequate RLs object and now only have to load it. Let's say you already saved it as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. All you have to do is type `load("D:/Study_X/Study_X_RLs.Rdata")`; there is now the loaded object in your R session. As before, it is best to assign it right away to a uniquely names object `Study_X_RLs<-RLs`. 
+
+##<a name="a3"></a>**Setting up the batch processing routine in R**  
+You have created a vector with the exact file locations (*study_x_fn*) and have loaded the correct RLs object (*Study_X_RLs*); you are now ready to set up the proper batch processing routine in R. Basically, you will want to loop over each file, process it, and save the results. Here is how to do that:
+
+    #Set up the loop
+    > for (i in 1:length(study_x_fn)){
+              study_x_result<-StartPLMScoRe(
+                                           RLs=Study_X_RLs,     #specifies which RLs object to use
+                                           fn=study_x_fn[i],    #cycles through all your files 
+                                           silent=1)            #ensures that you want be asked for anything
+          }
+
+    #Of course you can also write this in fewer lines
+    > for (i in 1:length(study_x_fn)){
+              study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i],silent=1)          
+          }
+    #Or even
+    > for (i in 1:length(study_x_fn)){study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, study_x_fn[i],silent=1)}
+
+If everything went ok, you should have seen the output tables on your R screen and in your *Study_X* folder are several new files (only if you have also chosen *screen*, *csv*, and *pdf* as output).
+
+    #These are now all files in your Study_X folder
+    > list.files("D:/Study_X/")
+     [1] "Study_X_RLs.RData"           "Study_X_S01.txt"             "Study_X_S01_plm_results.csv"
+     [4] "Study_X_S01_summary.pdf"     "Study_X_S02.txt"             "Study_X_S02_plm_results.csv"
+     [7] "Study_X_S02_summary.pdf"     "Study_X_S03.txt"             "Study_X_S03_plm_results.csv"
+     [10] "Study_X_S03_summary.pdf"    
+
+In theory, it was useless to assign the PLMScoRe results to study_x_result within the loop, you could simply have written `StartPLMScoRe(RLs=Study_X_RLs, study_x_fn[i],silent=1)` in the loop and the result would have been the same. I left it there because it helps with debugging in case of errors, if the routine throws an error the first thing I do is just type 'i' and 'study_x_fn[i]' to know which files had problems, and next I inspect the last PLMScoRe object, which is then conveniently available in study_x_results.  
 
 
-
-
-
-
-<a name="a2"></a>
-<a name="a3"></a>
 <a name="a4"></a>
 <a name="a5"></a>
 
