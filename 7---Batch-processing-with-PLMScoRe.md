@@ -8,10 +8,36 @@ Setting up a batch processing routine, the task are:
 * [eventually decide on specific output you want to save in separate tables](#a4)
 * [let the scripted batch processing routine run](#a5).  
 
-For now, let's assume you want to process all files from the same study, all with identical specifications. That means, the names of the leg channels are exactly the same, as are the names of the sleep/wake stages. In addition, all possible arousal names and respiratory event names that have been used in the study are part of the respective sub-lists of the RLs object. The best way to assure that this is the case, is to manually and interactively edit the RLs object by starting the 'startPLMScoRe' routine with the first txt file of the study. If you then choose the option "all annotations" (and not "scored annotation") you make sure that you select all possible annotations in the respective categories. At the end of the interactive phase, opt to save the RLs object (e.g. as "Study_x_RLs.RData").
-see [what could possibly go wrong (WCPGW)](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ#wcpgw_bp_1)
+For now, let's assume you want to process all files from the same study, all with identical specifications. In particular, the number of columns in the data matrix and the order of these columns must be the same. It also means that the names of the leg channels are exactly the same, as are the names of the sleep/wake stages. In addition, all possible arousal names and respiratory event names that have been used in the study are part of the respective sub-lists of the RLs object. The best way to assure that this is the case, is to manually and interactively edit the RLs object by starting the 'startPLMScoRe' routine with the first txt file of the study. If you then choose the option "all annotations" (and not "scored annotation") you make sure that you select all possible annotations in the respective categories. At the end of the interactive phase, opt to save the RLs object (e.g. as "Study_x_RLs.RData").
+See [what could possibly go wrong (WCPGW)](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ#wcpgw_bp_1).  
+For the reminder, unless otherwise specified, I will assume:  
+* that all your REMLogic text files are in a common folder on your hard drive (here: D:/Study_x/)
+* in this particular example, there are three txt files labeled *Study_X_S01.txt, Study_X_S02.txt,Study_X_S03.txt*. As you will see below, there is no specific naming convention necessary, it is only important that they are txt files and there should be no txt in the folder that is not a REMLogic file.  
 
-<a name="a1"></a>**Locating of REMLogic txt files**  
+
+<a name="a1"></a>**Locating the REMLogic txt files**  
+The first step is to specify where the REMLogic txt files are located, so that the PLMScoRe program can cycle through them. This is achieved with the following line:  
+
+    > study_x_fn<-list.files("D:/Study_X/", pattern=".txt", full.names=TRUE)  
+
+In the above command, '"D:/Study_X/"' is the path to your folder, 'pattern=".txt"' ensures that only text files are selected, and 'full.names=TRUE' ensures that the complete path is returned. Let's inspect the resulting vector:
+   
+    > study_x_fn
+    [1] "D:/Study_X/Study_X_S01.txt" "D:/Study_X/Study_X_S02.txt" "D:/Study_X/Study_X_S03.txt"  
+    > length(study_x_fn)
+    [1] 3  
+
+Now 'study_x_fn' contains the location of all three files that are in you study folder.  
+
+<a name="a2"></a>**Load the RLs object**  
+The next step is to load the adequate RLs object, the REMLogic specifications. You either create it first or if you have already created and saved one than you just load it.
+Case 1: You interactively create the RLs object by starting the PLMScoRe routine, as usual (e.g. 'plmresult<-startPLMScoRe'). When inputting the annotations make sure you choose all from the "all annotation" list. When asked by the program, save the RLs object, for example as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. At the moment your RLs object
+
+
+
+
+
+
 <a name="a2"></a>
 <a name="a3"></a>
 <a name="a4"></a>
