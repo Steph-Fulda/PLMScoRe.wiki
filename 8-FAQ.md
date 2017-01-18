@@ -31,8 +31,24 @@ While it is always a good idea to open all txt files and confirm that they satis
 *Why don't I share my error routines here?* Because I use both automatic and manual processing steps and have no fully automated routine yet. Basically, I run the PLMScoRe procedure on all data sets and than investigate any error that comes up during the routine. That is the lucky case, because you get a direct feedback that something went wrong. After having fixed all specification errors, I start to screen for other possible errors. For example, I generate and inspect a list of all channel names in the recording and check if all possible leg channel names were included in the specification. I automatically check, if all supposed time value are indeed in the time format and so on. I also graph across group distributions to check for suspicious values. So in the end, this is only a semi automatic routine, which I am happy to share, if you need it, but it is not in a form that anybody could just use it without substantial additional information.  
 On the other hand, if you have already developed automatic error routines on you own, it would be great if you'd consider sharing this either by contributing to this project or by letting me know so that I can provide a link here to your project.
 
+###<a name="wcpgw_bp_2"></a>Numeric vs string order of files
 
+When you name your files consecutively with numbers (eg. Study_1.txt, Study_2.txt, ...,Study_10.txt, Study_11.txt) you would expect that the order in which the files are read is by number (eg. 1,2,3,...,10,11,...). Because your file name is a string, *this is not the case*!. 
+To illustrate this, I have created 5 new txt files, labeled Study_X_S1, _S2, _S3, _S10, and _S11 in the *D:/Study_X/* folder.
 
+     #Look at the order of the files
+     > list.files("D:/Study_X/", pattern=".txt")
+     [1] "Study_X_S1.txt"   "Study_X_S10 .txt" "Study_X_S11.txt" 
+     [4] "Study_X_S2.txt"   "Study_X_S3.txt"  
+
+The work-around is to label them S01, S02 etc.
+
+     > list.files("D:/Study_X/", pattern=".txt")
+     [1] "Study_X_S01.txt"  "Study_X_S02.txt"  "Study_X_S03.txt" 
+     [4] "Study_X_S10 .txt" "Study_X_S11.txt" 
+
+**Why is this important?** Because it is very likely that you will want to match the batch results of PLMScoRe to some other data tables, for example containing information on age and gender of the subjects. In this case it is imperative that the two data tables are ordered exactly the same and that therefore the same row applies to the same subject in both tables. 
+ 
 
 
 
