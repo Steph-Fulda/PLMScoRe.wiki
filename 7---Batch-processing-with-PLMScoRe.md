@@ -129,7 +129,7 @@ Just to round everything off, here are two final tips that you might find helpfu
 
 You can do that for the statistic table, for the data table (`study_x_result$Data`), for the RLs object (`study_x_result$RLs`), or the total object. If you have not already done it, check out [how to navigate lists and files](https://github.com/Steph-Fulda/PLMScoRe/wiki/6-The-PLMScoRe-object-in-R#a6).
 
-The final tip is a bit more advanced and deals with the situation where the REMLogic specifications are not the same for all files. Let's take the case where in some of the recordings the left leg channel has the name *"EMG.Tibialis-Leg.Left" and in some other - for reasons that will forever remain obscured - it is labeled *"LLeg1-LLeg2". The following examples deal with two cases, in the first you know which files have which label, in the second you know only that some have the other label but don't know which.  
+The final tip is a bit more advanced and deals with the situation where the REMLogic specifications are not the same for all files. Let's take the case where in some of the recordings the left leg channel has the name *"EMG.Tibialis-Leg.Left"* and in some other - for reasons that will forever remain obscured - it is labeled *"LLeg1-LLeg2"*. The following examples deal with two cases, in the first you know which files have which label, in the second you know only that some have the other label but don't know which.  
 For simplicity, let's say you have 10 files, 4 of which have the other leg label.
 
     #Case 1: You know that files no. 3,4,7,10 have the label LLeg1-LLeg2
