@@ -6,7 +6,6 @@ Setting up a batch processing routine, the task are:
 * [load an adequate RLs object](#a2)
 * [set up the batch processing routine in R](#a3)
 * [eventually decide on specific output you want to save in separate tables](#a4)
-* [let the scripted batch processing routine run](#a5).  
 
 For now, let's assume you want to process all files from the same study, all with identical specifications. In particular, the number of columns in the data matrix and the order of these columns must be the same. It also means that the names of the leg channels are exactly the same, as are the names of the sleep/wake stages. In addition, all possible arousal names and respiratory event names that have been used in the study are part of the respective sub-lists of the RLs object. The best way to assure that this is the case, is to manually and interactively edit the RLs object by starting the 'startPLMScoRe' routine with the first txt file of the study. If you then choose the option "all annotations" (and not "scored annotation") you make sure that you select all possible annotations in the respective categories. At the end of the interactive phase, opt to save the RLs object (e.g. as "Study_x_RLs.RData").
 See [what could possibly go wrong (WCPGW)](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ#wcpgw_bp_1).  
@@ -20,19 +19,20 @@ The first step is to specify where the REMLogic txt files are located, so that t
 
     > study_x_fn<-list.files("D:/Study_X/", pattern=".txt", full.names=TRUE)  
 
-In the above command, '"D:/Study_X/"' is the path to your folder, 'pattern=".txt"' ensures that only text files are selected, and 'full.names=TRUE' ensures that the complete path is returned. Let's inspect the resulting vector:
+In the above command, `"D:/Study_X/"` is the path to your folder, `pattern=".txt"` ensures that only text files are selected, and `full.names=TRUE` ensures that the complete path is returned. Let's inspect the resulting vector:
    
     > study_x_fn
     [1] "D:/Study_X/Study_X_S01.txt" "D:/Study_X/Study_X_S02.txt" "D:/Study_X/Study_X_S03.txt"  
+
     > length(study_x_fn)
     [1] 3  
 
-Now 'study_x_fn' contains the location of all three files that are in you study folder.  
+Now `study_x_fn` contains the location of all three files that are in you study folder.  
 
 ##<a name="a2"></a>**Load the RLs object**  
 The next step is to load the adequate RLs object, the REMLogic specifications. You either create it first or if you have already created and saved one than you just load it.
 
-* Case 1: You interactively create the RLs object by starting the PLMScoRe routine, as usual (e.g. 'plmresult<-startPLMScoRe'). When inputting the annotations make sure you choose all from the "all annotation" list. When asked by the program, save the RLs object, for example as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. At the moment your RLs object is available in R as 'plmresult$RLs'. It is a good idea, to create a single object containing only the RLs object, otherwise there is the danger of overwriting the object, if you recycle the 'plmresult'. To do this type 'Study_X_RLs<-plmresult$RLs' and from then on the RLs object will be available in R (in the current session) as 'Study_X_RLs'.  
+* Case 1: You interactively create the RLs object by starting the PLMScoRe routine, as usual (e.g. `plmresult<-startPLMScoRe`). When inputting the annotations make sure you choose all from the "all annotation" list. When asked by the program, save the RLs object, for example as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. At the moment your RLs object is available in R as `plmresult$RLs`. It is a good idea, to create a single object containing only the RLs object, otherwise there is the danger of overwriting the object, if you recycle the `plmresult`. To do this type `Study_X_RLs<-plmresult$RLs` and from then on the RLs object will be available in R (in the current session) as `Study_X_RLs`.  
 * Case 2: You already created an adequate RLs object and now only have to load it. Let's say you already saved it as *Study_X_RLs.Rdata* in the *D:/Study_X_/* folder. All you have to do is type `load("D:/Study_X/Study_X_RLs.Rdata")`; there is now the loaded object in your R session. As before, it is best to assign it right away to a uniquely names object `Study_X_RLs<-RLs`. 
 
 ##<a name="a3"></a>**Setting up the batch processing routine in R**  
@@ -64,8 +64,12 @@ If everything went ok, you should have seen the output tables on your R screen a
 
 In theory, it was useless to assign the PLMScoRe results to study_x_result within the loop, you could simply have written `StartPLMScoRe(RLs=Study_X_RLs, study_x_fn[i],silent=1)` in the loop and the result would have been the same. I left it there because it helps with debugging in case of errors, if the routine throws an error the first thing I do is just type 'i' and 'study_x_fn[i]' to know which files had problems, and next I inspect the last PLMScoRe object, which is then conveniently available in study_x_results.  
 
+##<a name="a4"></a>Separately saving selected output in a single table
+The batch processing routine above will generate the selected output, which will be saved in separate files. Often it may be more efficient - if you are interested in only a few parameters - to save them directly in a single table. Here is how you can do that:
 
-<a name="a4"></a>
+    #In this example, you want to save the PLMS and the PLMSnr index of all processed files
+    #First, set up an empty table
+
 <a name="a5"></a>
 
 ..coming soon
