@@ -7,6 +7,8 @@ Setting up a batch processing routine, the task are:
 * [set up the batch processing routine in R](#a3)
 * [eventually decide on specific output you want to save in separate tables](#a4)
 
+There are also some [final tips](#a5) and [final remarks](#a6).
+
 For now, let's assume you want to process all files from the same study, all with identical specifications. In particular, the number of columns in the data matrix and the order of these columns must be the same. It also means that the names of the leg channels are exactly the same, as are the names of the sleep/wake stages. In addition, all possible arousal names and respiratory event names that have been used in the study are part of the respective sub-lists of the RLs object. The best way to assure that this is the case, is to manually and interactively edit the RLs object by starting the 'startPLMScoRe' routine with the first txt file of the study. If you then choose the option "all annotations" (and not "scored annotation") you make sure that you select all possible annotations in the respective categories. At the end of the interactive phase, opt to save the RLs object (e.g. as "Study_x_RLs.RData").
 See [what could possibly go wrong (WCPGW)](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ#wcpgw_bp_1).  
 For the reminder, unless otherwise specified, I will assume:  
@@ -105,7 +107,7 @@ The batch processing routine above will generate the selected output, which will
 
 Please, make check out the [WCPGW](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ/_edit#numeric-vs-string-order-of-files).
 
-##Some final tips
+##<a name="a5"></a>Some final tips
 Just to round everything off, here are two final tips that you might find helpful. First, to avoid running the routine and than loading each separate output file for further post-processing, you can also directly save all or parts of the output in a single object.
 
     #We are going to save all statistics tables in a common list
@@ -125,9 +127,57 @@ Just to round everything off, here are two final tips that you might find helpfu
     #Each element is the statistic table and can be best looked at with View
     > View(study_x_all_stats[[1]])
 
-You can do that for the statistic table, for the data table (`study_x_result$Data`), for the RLs object (`study_x_result$RLs`), or the total object. If you have not already done it, check out [how to navigate lists and files].
-    ..coming soon
+You can do that for the statistic table, for the data table (`study_x_result$Data`), for the RLs object (`study_x_result$RLs`), or the total object. If you have not already done it, check out [how to navigate lists and files](https://github.com/Steph-Fulda/PLMScoRe/wiki/6-The-PLMScoRe-object-in-R#a6).
 
-### input RLs
-### silent=1
-### fn = specified
+The final tip is a bit more advanced and deals with the situation where the REMLogic specifications are not the same for all files. Let's take the case where in some of the recordings the left leg channel has the name *"EMG.Tibialis-Leg.Left" and in some other - for reasons that will forever remain obscured - it is labeled *"LLeg1-LLeg2". The following examples deal with two cases, in the first you know which files have which label, in the second you know only that some have the other label but don't know which.  
+For simplicity, let's say you have 10 files, 4 of which have the other leg label.
+
+    #Case 1: You know that files no. 3,4,7,10 have the label LLeg1-LLeg2
+    #Your Study_X_RLs object contains the label "EMG.Tibialis-Leg.Left"
+    
+    #identify the different files
+    > other_leg_name<-c(3,4,7,10)
+    
+    #integrate it into the batch processing routine
+    
+        >for (i in 1:length(study_x_fn)){
+            if(is.element(i, other_leg_name)){           #for those files with the other leg name
+                  Study_X_RLs[[1]][[1]][[1]]<-c("LLeg1-LLeg2")     #change the leg label
+                  study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)   #run PLMScoRe
+               }   
+            if(!is.element(i, other_leg_name)){           #for those files NOT with the other leg name
+                  Study_X_RLs[[1]][[1]][[1]]<-c("EMG.Tibialis-Leg.Left")     #change the leg label to the original
+                  study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)   #run PLMScoRe
+               }  
+         }
+    #At the end make sure the RLs file has the original label
+    > Study_X_RLs[[1]][[1]][[1]]<-c("EMG.Tibialis-Leg.Left") 
+
+In the second case, you do not know which files have which label. In that case the way to go is to first run the PLMScoRe routine, check the resulting data table to see if the respective label was present and if not, rerun the routine with the other label. Remember, that in the RLs object it is recorded which column contains the channel information (in Study_X_RLs[[1]][[6]][[6]]).
+
+    #Case 2: You do not know which files have which leg label
+    #Only that it either "EMG.Tibialis-Leg.Left" or "LLeg1-LLeg2"
+    
+    #make the labels available
+    > label_1<-c("EMG.Tibialis-Leg.Left")
+    > label_2<-c("LLeg1-LLeg2")
+    
+    #and integrate it into the batch processing
+        >for (i in 1:length(study_x_fn)){
+             study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)   #run PLMScoRe
+                             #Now check if label_1 is absent in the data table
+                    if(!is.element(label_1, study_x_result$Data[,Study_X_RLs[[1]][[6]][[6]])){
+                             #in that case change the label 
+                          Study_X_RLs[[1]][[1]][[1]]<-c("LLeg1-LLeg2") 
+                             #and run the routine again, overwriting the first files
+                          study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)   
+                             #and change the label back again 
+                          Study_X_RLs[[1]][[1]][[1]]<-c("EMG.Tibialis-Leg.Left") 
+                     }
+              }
+
+I hope you can envision how you can use this basic routine to accommodate other inconsistencies!
+
+###<a name="a6"></a>Final remarks  
+If you are an R novice and you managed to follow all examples so far: Compliments! You are already deep in R territory! I sincerely hope that on the way you have found out that R is quite useful. Personally, I'd say quite wonderful! So why not venture a little bit further? I would like to encourage you to think about further steps you could implement to process and check your data. The last point - checking you data - is extremely important. Real life data sets are messy! That is a fact of life! And in real life data analysis, a major part of the task is to try and find the hidden errors and inconsistencies in the data to make sure that your findings are as accurate as possible and ultimately may be independently replicated, an underestimated and rarely achieved distinction in science. Happy Hunting! 
+
