@@ -64,7 +64,7 @@ This last question asks if you have (like I do) exported also a fifth column wit
 
 Obviously, knowing the specific time format is crucial. Without that, the program will not run. Comparing a few versions from different labs it seems that this specific time format is used universally. Let's hope that is indeed so. If you confirm this (with y), the program will actually make a quick test to see if that works with the available data. If it doesn't, it will ask you to put in your correct time format. In that case, please consult the R manual for help on how to specify the time format [here](http://stat.ethz.ch/R-manual/R-devel/library/base/html/as.Date.html).
 
-By now, you have specified all the information needed to know how to read in the txt file. Next you will be asked to what is the information contained in the txt file. As before, the program will give you a list with options, based on what it found in your file and asks you to put in the relevant information. For example:
+By now, you have specified all the information needed to know how to read in the txt file. Next you will be asked to about the the information contained in the txt file. As before, the program will give you a list with options, based on what it found in your file and asks you to put in the relevant information. For example:
 
 	1 - EEG-C4-M1
 	2 - EEG-F3-M2
