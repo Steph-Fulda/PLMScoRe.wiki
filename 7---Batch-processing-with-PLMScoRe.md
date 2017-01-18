@@ -103,10 +103,30 @@ The batch processing routine above will generate the selected output, which will
     2 23.59281 11.137725
     3 42.15422 31.138311   
 
+Please, make check out the [WCPGW](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ/_edit#numeric-vs-string-order-of-files).
 
-<a name="a5"></a>
+##Some final tips
+Just to round everything off, here are two final tips that you might find helpful. First, to avoid running the routine and than loading each separate output file for further post-processing, you can also directly save all or parts of the output in a single object.
 
-..coming soon
+    #We are going to save all statistics tables in a common list
+    #First create the list where you put the results
+    > study_x_all_stats<-vector("list", length(study_x_fn))
+    
+    #Next, loop over the file
+    >for (i in 1:length(study_x_fn)){
+      study_x_result<-StartPLMScoRe(RLs=Study_X_RLs, fn=study_x_fn[i], silent=1)
+      study_x_all_stats[[i]]<-study_x_result$Stats
+    }
+
+    #The result is a list with 3 elements
+    > length(study_x_all_stats)
+    [1] 3
+    
+    #Each element is the statistic table and can be best looked at with View
+    > View(study_x_all_stats[[1]])
+
+You can do that for the statistic table, for the data table (`study_x_result$Data`), for the RLs object (`study_x_result$RLs`), or the total object. If you have not already done it, check out [how to navigate lists and files].
+    ..coming soon
 
 ### input RLs
 ### silent=1
