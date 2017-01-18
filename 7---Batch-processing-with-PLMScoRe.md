@@ -108,7 +108,7 @@ The batch processing routine above will generate the selected output, which will
 Please, check out the [WCPGW](https://github.com/Steph-Fulda/PLMScoRe/wiki/8-FAQ/_edit#numeric-vs-string-order-of-files).
 
 ##<a name="a5"></a>Some final tips
-Just to round everything off, here are two final tips that you might find helpful. First, to avoid running the routine and than loading each separate output file for further post-processing, you can also directly save all or parts of the output in a single object.
+Just to round everything off, here are two final tips that you might find helpful. First, to avoid running the routine and then loading each separate output file for further post-processing, you can also directly save all or parts of the output in a single object.
 
     #We are going to save all statistics tables in a common list
     #First create the list where you put the results
