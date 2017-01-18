@@ -23,7 +23,7 @@ PLMScoRe will generate an almost complete list of descriptive parameters of leg 
 **Intermovement interval** descriptors include
  * Number of short (< 10s), long (> 90 s), or 10-90 s intervals
  * Anti-log of the mean and SD of the log-transformed (base _e_) IMI (meaning that IMI will be first log-transformed, mean and SD will be computed and these will be back transformed to the linear scale)
- * for all IMI and IMInr (non respiratory event associated CLM)
+ * for all IMI and IMInr (non respiratory event associated CLMS)
 
 **Additional descriptors** include
  * the new periodicity index (PI and PInr)
