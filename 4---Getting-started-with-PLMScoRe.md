@@ -140,7 +140,7 @@ Determination of start, in preferred order:
   3. if no start event is present and no sleep is scored, it will be assumed that the registration started 30 s before the first event (any of LM, arousal, respiration)    
 
 Determination of stop, in preferred order:  
-  1. if a stop event is defined and that stop event is present, this will be taken as the start of the TIB [if more than 1 stop event are present, the latest one will be taken]  
+  1. if a stop event is defined and that stop event is present, this will be taken as the stop of the TIB [if more than 1 stop event are present, the latest one will be taken]  
   2. if no stop event is present but sleep is scored, the last scored wake/sleep epoch is taken as the stop 
   3. if both a stop event and sleep/wake scorings are present, the earlier of the two (stop event, last scored epoch) is taken as the stop 
   4. if no stop event is present and no sleep is scored, it will be assumed that the registration stopped 30 s after the last event (any of LM, arousal, respiration)  
