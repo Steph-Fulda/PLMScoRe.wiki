@@ -8,7 +8,7 @@ Once you have installed R (and possibly RStudio) you need to install PLMScoRe.
 ####Fail-safe method
 There is an elegant method (see below) and one that (hopefully) works no matter what:
 
-1. In this repository, navigate to the code window, and download the [**zip file**](https://github.com/Steph-Fulda/PLMScoRe/blob/master/PLMScoRe_0.1.0.zip) to you local drive.
+1. In this repository, navigate to the code window, and download the [**zip file**](https://github.com/Steph-Fulda/PLMScoRe/blob/master/PLMScoRe_0.1.1.zip) to you local drive.
 2. Open RStudio, locate the `packages` window (most likely one of the windows in the lower panes), click `install` and in the subsequent window, in the field `Install from` choose `Package Archive File (zip, tar.gz)`. Locate the downloaded zip file, confirm everything and **PLMScoRe** will be installed.  
 2. If you are using R, select `Packages` and then `Install packages from local zip files`, locate the downloaded zip file, confirm, voilà. 
 3. Do not forget to load it:  
